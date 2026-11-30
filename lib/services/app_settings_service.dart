@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'database_service.dart';
+import 'web_url_helper_stub.dart' if (dart.library.js_interop) 'web_url_helper_web.dart';
 
 class AppSettingsService extends ChangeNotifier {
   static final AppSettingsService instance = AppSettingsService._init();
@@ -79,6 +81,15 @@ class AppSettingsService extends ChangeNotifier {
   }
 
   Future<bool> shareApp() async {
+    if (kIsWeb) {
+      await Clipboard.setData(
+        const ClipboardData(
+          text:
+              'Rice Weight Manager App - 100% Offline Rice Harvest & Sack Weighing. Developed by Roeurn Rors. Visit https://roeurn-rors.vercel.app/',
+        ),
+      );
+      return true;
+    }
     try {
       final result = await _shareChannel.invokeMethod<bool>('shareApp');
       return result ?? false;
@@ -88,6 +99,10 @@ class AppSettingsService extends ChangeNotifier {
   }
 
   Future<bool> shareText(String text, {String? subject}) async {
+    if (kIsWeb) {
+      await Clipboard.setData(ClipboardData(text: text));
+      return true;
+    }
     try {
       final result = await _shareChannel.invokeMethod<bool>('shareText', {
         'text': text,
@@ -100,6 +115,9 @@ class AppSettingsService extends ChangeNotifier {
   }
 
   Future<bool> openUrl(String url) async {
+    if (kIsWeb) {
+      return openWebUrl(url);
+    }
     try {
       final result = await _shareChannel.invokeMethod<bool>('openUrl', {'url': url});
       return result ?? false;
@@ -138,14 +156,14 @@ class AppSettingsService extends ChangeNotifier {
       'lang_km': 'ភាសាខ្មែរ (Default)',
       'lang_en': 'English',
       'share_app': 'ចែករំលែកកម្មវិធីទៅទូរស័ព្ទផ្សេង',
-      'share_app_sub': 'ផ្ញើឯកសារ APK ទៅកាន់ទូរស័ព្ទផ្សេងទៀត',
+      'share_app_sub': 'ផ្ញើកម្មវិធីទៅកាន់ទូរស័ព្ទផ្សេងទៀត',
       'app_version': 'កំណែទម្រង់កម្មវិធី',
-      'version_code': 'Version 1.0.0 (16/11/2026)',
+      'version_code': 'Version 1.1.0 (30/11/2026)',
       'built_by': 'បង្កើត និងរចនាដោយ Roeurn Rors',
       'share_dialog_title': 'ចែករំលែកកម្មវិធីទៅទូរស័ព្ទផ្សេង',
       'share_dialog_q': 'តើទូរស័ព្ទផ្សេងទៀតអាចប្រើបាន និងរក្សាទុកទិន្នន័យដោយរបៀបណា?',
-      'share_dialog_ans': 'បាទ/ចាស! កម្មវិធីនេះដំណើរការ Offline 100% ដោយមិនចាំបាច់មានអ៊ីនធឺណិតឡើយ។\n\nពេលដែលអ្នកចែករំលែកកម្មវិធីនេះ (តាម Bluetooth, Quick Share, Telegram, WhatsApp...):\n• ទូរស័ព្ទដែលបានដំឡើង នឹងទទួលបានប្រព័ន្ធ SQLite Database ផ្ទាល់ខ្លួនរបស់ពួកគេ។\n• ទិន្នន័យស្រូវ និងទម្ងន់បាវរបស់អ្នក នៅតែមានសុវត្ថិភាព និងឯកជន 100% លើទូរស័ព្ទរបស់អ្នក។',
-      'share_now_btn': 'ចែករំលែកឯកសារ APK ឥឡូវនេះ',
+      'share_dialog_ans': 'បាទ/ចាស! កម្មវិធីនេះដំណើរការ Offline 100% លើទាំង Android និង iOS (iPhone/iPad) ដោយមិនចាំបាច់មានអ៊ីនធឺណិតឡើយ។\n\nពេលដែលអ្នកចែករំលែកកម្មវិធីនេះ:\n• ទូរស័ព្ទដែលបានដំឡើង នឹងទទួលបានប្រព័ន្ធ SQLite Database ផ្ទាល់ខ្លួនរបស់ពួកគេ។\n• ទិន្នន័យស្រូវ និងទម្ងន់បាវរបស់អ្នក នៅតែមានសុវត្ថិភាព និងឯកជន 100% លើទូរស័ព្ទរបស់អ្នក។',
+      'share_now_btn': 'ចែករំលែកកម្មវិធីឥឡូវនេះ',
       'close_btn': 'បិទ',
       'no_harvests': 'មិនទាន់មានកំណត់ត្រាច្រូតកាត់ទេ',
       'no_matching': 'រកមិនឃើញការច្រូតកាត់ដែលត្រូវគ្នាទេ',
@@ -289,14 +307,14 @@ class AppSettingsService extends ChangeNotifier {
       'lang_km': 'Khmer (ភាសាខ្មែរ)',
       'lang_en': 'English',
       'share_app': 'Share App to Another Phone',
-      'share_app_sub': 'Send APK to other phones',
+      'share_app_sub': 'Send app to other phones (Android & iOS)',
       'app_version': 'App Version',
-      'version_code': 'Version 1.0.0 (16/11/2026)',
+      'version_code': 'Version 1.1.0 (30/11/2026)',
       'built_by': 'Developed & Built by Roeurn Rors',
       'share_dialog_title': 'Share Rice Weight Manager',
       'share_dialog_q': 'How does it work on another phone?',
-      'share_dialog_ans': 'YES, absolutely! This app runs 100% offline with zero internet required.\n\nWhen you share this APK (via Bluetooth, Quick Share, Telegram, WhatsApp...):\n• The recipient phone installs its own independent SQLite database.\n• Your recorded harvests remain 100% private on your own phone.\n• They can start recording sacks offline immediately.',
-      'share_now_btn': 'Share APK Now',
+      'share_dialog_ans': 'YES, absolutely! This app runs 100% offline on both Android and iOS (iPhone/iPad) with zero internet required.\n\nWhen you share this app:\n• The recipient phone installs its own independent SQLite database.\n• Your recorded harvests remain 100% private on your own phone.\n• They can start recording sacks offline immediately.',
+      'share_now_btn': 'Share App Now',
       'close_btn': 'Close',
       'no_harvests': 'No harvest records yet',
       'no_matching': 'No matching harvest records',

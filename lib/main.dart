@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'screens/home_screen.dart';
 import 'services/app_settings_service.dart';
@@ -16,7 +16,9 @@ void main() async {
 }
 
 class RiceWeightManagerApp extends StatelessWidget {
-  const RiceWeightManagerApp({super.key});
+  final TargetPlatform? platformOverride;
+
+  const RiceWeightManagerApp({super.key, this.platformOverride});
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +36,7 @@ class RiceWeightManagerApp extends StatelessWidget {
           themeMode: settings.themeMode,
           theme: ThemeData(
             useMaterial3: true,
+            platform: platformOverride,
             brightness: Brightness.light,
             colorScheme: ColorScheme.fromSeed(
               seedColor: primaryGreen,
@@ -47,6 +50,7 @@ class RiceWeightManagerApp extends StatelessWidget {
               foregroundColor: Color(0xFF1B5E20),
               elevation: 0,
               centerTitle: false,
+              systemOverlayStyle: SystemUiOverlayStyle.dark,
             ),
             cardTheme: CardThemeData(
               elevation: 0.5,
@@ -74,6 +78,7 @@ class RiceWeightManagerApp extends StatelessWidget {
           ),
           darkTheme: ThemeData(
             useMaterial3: true,
+            platform: platformOverride,
             brightness: Brightness.dark,
             colorScheme: ColorScheme.fromSeed(
               seedColor: primaryGreen,
@@ -96,6 +101,7 @@ class RiceWeightManagerApp extends StatelessWidget {
               foregroundColor: Color(0xFF81C784),
               elevation: 0,
               centerTitle: false,
+              systemOverlayStyle: SystemUiOverlayStyle.light,
             ),
             cardTheme: CardThemeData(
               elevation: 1,

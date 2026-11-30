@@ -10,8 +10,9 @@
   <a href="https://dart.dev"><img src="https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white" alt="Dart" /></a>
   <a href="https://sqlite.org"><img src="https://img.shields.io/badge/SQLite-B--Tree%20Indexed-003B57?logo=sqlite&logoColor=white" alt="SQLite" /></a>
   <a href="https://www.android.com"><img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white" alt="Android" /></a>
+  <a href="https://www.apple.com/ios/"><img src="https://img.shields.io/badge/Platform-iOS%2015%2B-000000?logo=apple&logoColor=white" alt="iOS" /></a>
   <a href="https://github.com/Roeurn-007/Rice_weight_manager"><img src="https://img.shields.io/badge/Offline-100%25-success" alt="Offline First" /></a>
-  <a href="https://roeurn.rest/"><img src="https://img.shields.io/badge/Developer-Roeurn%20Rors-green" alt="Developer" /></a>
+  <a href="https://roeurn-rors.vercel.app/"><img src="https://img.shields.io/badge/Developer-Roeurn%20Rors-green" alt="Developer" /></a>
 </p>
 
 ---
@@ -73,10 +74,11 @@ A modern, fast, and ergonomic mobile application engineered specifically for far
 ## 🛠️ បច្ចេកវិទ្យាដែលបានប្រើប្រាស់ (Tech Stack)
 
 - **Framework:** [Flutter](https://flutter.dev) (Dart 3.x)
-- **Database:** [SQLite](https://sqlite.org) (`sqflite`) ជាមួយ Custom B-Tree Indexes
+- **Database:** [SQLite](https://sqlite.org) (`sqflite` / `sqflite_darwin`) ជាមួយ Custom B-Tree Indexes
 - **Formatting & Localization:** `intl` package
-- **Native Android Integration:** Kotlin (MethodChannel for Native Sharing & URL Intent Launching)
-- **Target OS:** Android 5.0 (API 21) ដល់ Android 15+ (API 35+)
+- **Native Android Integration:** Kotlin (`MethodChannel` for APK/Text Sharing & Browser URL Intent Launching)
+- **Native iOS Integration:** Swift (`FlutterImplicitEngineDelegate` & `MethodChannel` for `UIActivityViewController` Sharing & Safari URL Launching)
+- **Target OS:** Android 5.0 (API 21) ដល់ Android 15+ (API 35+) និង **iOS 15.0+ (iPhone & iPad)**
 
 ---
 
@@ -84,8 +86,8 @@ A modern, fast, and ergonomic mobile application engineered specifically for far
 
 ### លក្ខខណ្ឌតម្រូវ (Prerequisites)
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) (version 3.13 ឬខ្ពស់ជាងនេះ)
-- Android Studio / Android SDK
-- Java JDK 17+
+- **សម្រាប់ Android:** Android Studio / Android SDK និង Java JDK 17+
+- **សម្រាប់ iOS:** macOS និង Xcode (សម្រាប់ Build `.ipa` ឬដំណើរការលើ iOS Simulator)
 
 ### ជំហានដំឡើង (Installation Steps)
 
@@ -100,16 +102,26 @@ A modern, fast, and ergonomic mobile application engineered specifically for far
    flutter pub get
    ```
 
-3. **ដំណើរការ App លើទូរស័ព្ទ ឬ Emulator៖**
+3. **ដំណើរការ App លើទូរស័ព្ទ ឬ Emulator (Android / iOS Simulator on Mac)៖**
    ```bash
    flutter run
    ```
 
-4. **Build ឯកសារ APK សម្រាប់ដំឡើងលើទូរស័ព្ទ (Release APK)៖**
+4. **សាកល្បងអេក្រង់ iPhone / iOS នៅលើ Windows តាម Chrome (iOS Screen Preview)៖**
    ```bash
-   flutter build apk --release
+   flutter run -d chrome -t lib/main_ios_preview.dart
    ```
-   ឯកសារ APK នឹងស្ថិតនៅ៖ `build/app/outputs/flutter-apk/app-release.apk`
+
+5. **Build ឯកសារដំឡើង (Release Build)៖**
+   - **Android APK:**
+     ```bash
+     flutter build apk --release
+     ```
+     ឯកសារ APK នឹងស្ថិតនៅ៖ `build/app/outputs/flutter-apk/app-release.apk`
+   - **iOS (ត្រូវការ macOS + Xcode):**
+     ```bash
+     flutter build ios --release
+     ```
 
 ---
 
@@ -117,22 +129,30 @@ A modern, fast, and ergonomic mobile application engineered specifically for far
 
 ```text
 lib/
-├── main.dart                      # ចំណុចចាប់ផ្តើមនៃកម្មវិធី (App Entry Point)
+├── main.dart                           # ចំណុចចាប់ផ្តើមនៃកម្មវិធី (App Entry Point)
+├── main_ios_preview.dart               # iPhone / iOS Screen Preview សម្រាប់ Manual Testing លើ Chrome/Web
 ├── models/
-│   ├── harvest.dart               # Model សម្រាប់កំណត់ត្រាការច្រូតកាត់ (Harvest)
-│   ├── weight_group.dart          # Model សម្រាប់ក្រុមបាវ (Group of 5 sacks)
-│   └── weight_entry.dart          # Model សម្រាប់ទម្ងន់បាវនីមួយៗ (Individual sack weight)
+│   ├── harvest.dart                    # Model សម្រាប់កំណត់ត្រាការច្រូតកាត់ (Harvest)
+│   ├── weight_group.dart               # Model សម្រាប់ក្រុមបាវ (Group of 5 sacks)
+│   └── weight_entry.dart               # Model សម្រាប់ទម្ងន់បាវនីមួយៗ (Individual sack weight)
 ├── screens/
-│   ├── home_screen.dart           # អេក្រង់ដើម បង្ហាញបញ្ជីការច្រូតកាត់ និងស្ថិតិ
-│   ├── harvest_form_screen.dart   # អេក្រង់បង្កើត/កែប្រែការច្រូតកាត់ (ឈ្មោះ, កាលបរិច្ឆេទ, ហិកតា)
-│   ├── weight_entry_screen.dart   # អេក្រង់បញ្ចូលទម្ងន់បាវ (Quick chips, groups, subtotal)
-│   └── harvest_detail_screen.dart # អេក្រង់សង្ខេប, គណនាតម្លៃលក់ និងចែករំលែកវិក្កយបត្រ
+│   ├── home_screen.dart                # អេក្រង់ដើម បង្ហាញបញ្ជីការច្រូតកាត់ និងស្ថិតិ
+│   ├── harvest_form_screen.dart        # អេក្រង់បង្កើត/កែប្រែការច្រូតកាត់ (ឈ្មោះ, កាលបរិច្ឆេទ, ហិកតា)
+│   ├── weight_entry_screen.dart        # អេក្រង់បញ្ចូលទម្ងន់បាវ (Quick chips, groups, subtotal)
+│   └── harvest_detail_screen.dart      # អេក្រង់សង្ខេប, គណនាតម្លៃលក់ និងចែករំលែកវិក្កយបត្រ
 ├── services/
-│   ├── database_service.dart      # សេវាគ្រប់គ្រង SQLite Database, Queries & Indexes
-│   └── app_settings_service.dart  # សេវាគ្រប់គ្រងភាសា, Theme, Units, Currency & Native Channels
+│   ├── database_service.dart           # សេវាគ្រប់គ្រង SQLite Database, Queries & Web Preview Fallback
+│   ├── app_settings_service.dart       # សេវាគ្រប់គ្រងភាសា, Theme, Units, Currency & Native Channels
+│   ├── web_url_helper_stub.dart        # Stub URL helper សម្រាប់ Mobile
+│   └── web_url_helper_web.dart         # Web URL helper សម្រាប់ iOS Screen Preview លើ Browser
+├── utils/
+│   └── formatters.dart                 # Custom input formatters (Thousands separator, decimals)
 └── widgets/
-    ├── harvest_card.dart          # Card បង្ហាញទិន្នន័យការច្រូតកាត់នីមួយៗ
-    └── settings_drawer.dart       # ផ្ទាំងការកំណត់ (Settings Drawer & Developer Credit Link)
+    ├── harvest_card.dart               # Card បង្ហាញទិន្នន័យការច្រូតកាត់នីមួយៗ
+    ├── summary_card.dart               # Card សង្ខេបទម្ងន់ និងចំនួនបាវ
+    ├── weight_group_card.dart          # Card ក្រុមបាវ (5 sacks per group)
+    ├── weight_entry_tile.dart          # ធាតុបង្ហាញទម្ងន់បាវនីមួយៗ
+    └── settings_drawer.dart            # ផ្ទាំងការកំណត់ (Settings Drawer & Developer Credit Link)
 ```
 
 ---
@@ -140,7 +160,7 @@ lib/
 ## 👨‍💻 អ្នកបង្កើត និងរចនា (Author & Developer)
 
 * **បង្កើត និងរចនាដោយ:** **Roeurn Rors**
-* **គេហទំព័រផ្ទាល់ខ្លួន (Website):** [https://roeurn.rest/](https://roeurn.rest/)
+* **គេហទំព័រផ្ទាល់ខ្លួន (Website):** [https://roeurn-rors.vercel.app/](https://roeurn-rors.vercel.app/)
 * **GitHub Profile:** [@Roeurn-007](https://github.com/Roeurn-007)
 
 ---

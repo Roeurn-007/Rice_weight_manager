@@ -26,7 +26,7 @@ class MainActivity : FlutterActivity() {
                         )
                         putExtra(Intent.EXTRA_STREAM, uri)
                         putExtra(Intent.EXTRA_SUBJECT, "Rice Weight Manager APK")
-                        putExtra(Intent.EXTRA_TEXT, "Rice Weight Manager App - Offline Rice Weight Recording. Developed by Roeurn Rors.")
+                        putExtra(Intent.EXTRA_TEXT, "Rice Weight Manager App - Offline Rice Weight Recording. Developed by Roeurn Rors. Visit https://roeurn-rors.vercel.app/")
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }
                     startActivity(Intent.createChooser(sendIntent, "Share Rice Weight Manager APK via"))
@@ -36,7 +36,7 @@ class MainActivity : FlutterActivity() {
                         val textIntent = Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
                             putExtra(Intent.EXTRA_SUBJECT, "Rice Weight Manager")
-                            putExtra(Intent.EXTRA_TEXT, "Rice Weight Manager App - 100% Offline Rice Harvest & Sack Weighing. Developed by Roeurn Rors.")
+                            putExtra(Intent.EXTRA_TEXT, "Rice Weight Manager App - 100% Offline Rice Harvest & Sack Weighing. Developed by Roeurn Rors. Visit https://roeurn-rors.vercel.app/")
                         }
                         startActivity(Intent.createChooser(textIntent, "Share App"))
                         result.success(true)

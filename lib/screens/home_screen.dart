@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/harvest.dart';
 import '../services/app_settings_service.dart';
 import '../services/database_service.dart';
@@ -350,46 +350,46 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                // Pinned Search Bar (Compact)
+                // Pinned Search Bar (Compact & Balanced)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
+                  padding: const EdgeInsets.fromLTRB(16, 2, 16, 5),
                   child: SizedBox(
-                    height: 42,
+                    height: 36,
                     child: TextField(
                       controller: _searchController,
                       onChanged: _onSearchChanged,
-                      style: const TextStyle(fontSize: 13.5),
+                      style: const TextStyle(fontSize: 12.5),
                       decoration: InputDecoration(
                         hintText: settings.tr('search_hint'),
-                        hintStyle: TextStyle(fontSize: 13, color: Colors.grey.shade500),
-                        prefixIcon: const Icon(Icons.search, color: Colors.grey, size: 18),
-                        prefixIconConstraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                        hintStyle: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                        prefixIcon: const Icon(Icons.search, color: Colors.grey, size: 16),
+                        prefixIconConstraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                         suffixIcon: _searchController.text.isNotEmpty
                             ? IconButton(
-                                icon: const Icon(Icons.clear, size: 16),
+                                icon: const Icon(Icons.clear, size: 14),
                                 padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
                                 onPressed: () {
                                   _searchController.clear();
                                   _onSearchChanged('');
                                 },
                               )
                             : null,
-                        suffixIconConstraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                        suffixIconConstraints: const BoxConstraints(minWidth: 28, minHeight: 28),
                         filled: true,
                         fillColor: isDark ? const Color(0xFF242424) : Colors.white,
                         isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(8),
                           borderSide: BorderSide(color: isDark ? Colors.grey.shade700 : Colors.grey.shade300),
                         ),
                         enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(8),
                           borderSide: BorderSide(color: isDark ? Colors.grey.shade700 : Colors.grey.shade300),
                         ),
                         focusedBorder: const OutlineInputBorder(
-                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
                           borderSide: BorderSide(color: Color(0xFF1B5E20), width: 1.5),
                         ),
                       ),
@@ -398,16 +398,20 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
 
                 // Pinned Filter Chips (Compact)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-                  child: Row(
-                    children: [
-                      _buildFilterChip(settings.tr('all'), 'all', isDark),
-                      const SizedBox(width: 6),
-                      _buildFilterChip(settings.tr('in_progress'), 'in_progress', isDark),
-                      const SizedBox(width: 6),
-                      _buildFilterChip(settings.tr('completed'), 'completed', isDark),
-                    ],
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                    child: Row(
+                      children: [
+                        _buildFilterChip(settings.tr('all'), 'all', isDark),
+                        const SizedBox(width: 6),
+                        _buildFilterChip(settings.tr('in_progress'), 'in_progress', isDark),
+                        const SizedBox(width: 6),
+                        _buildFilterChip(settings.tr('completed'), 'completed', isDark),
+                      ],
+                    ),
                   ),
                 ),
 

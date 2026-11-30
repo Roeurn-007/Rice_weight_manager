@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../services/app_settings_service.dart';
 
 class SettingsDrawer extends StatelessWidget {
@@ -116,7 +116,12 @@ class SettingsDrawer extends StatelessWidget {
               // Drawer Header
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(20, 48, 20, 20),
+                padding: EdgeInsets.fromLTRB(
+                  20,
+                  (MediaQuery.paddingOf(context).top + 16).clamp(48.0, 100.0),
+                  20,
+                  20,
+                ),
                 decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     colors: [Color(0xFF1B5E20), Color(0xFF2E7D32)],
@@ -437,7 +442,7 @@ class SettingsDrawer extends StatelessWidget {
                     Material(
                       color: Colors.transparent,
                       child: InkWell(
-                        onTap: () => settings.openUrl('https://roeurn.rest/'),
+                        onTap: () => settings.openUrl('https://roeurn-rors.vercel.app/'),
                         borderRadius: BorderRadius.circular(10),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),

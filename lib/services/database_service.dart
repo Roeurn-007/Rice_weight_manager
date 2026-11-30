@@ -1,14 +1,97 @@
+import 'package:flutter/foundation.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 import '../models/harvest.dart';
 import '../models/weight_entry.dart';
 import '../models/weight_group.dart';
 
+/// In-memory fallback used only on Web (e.g. iOS screen preview on Windows),
+/// where native SQLite (`sqflite`) is unavailable.
+class _InMemoryDatabase {
+  final Map<String, String> settings = {};
+  final List<Harvest> harvests = [];
+  final List<WeightGroup> groups = [];
+  final List<WeightEntry> entries = [];
+
+  int _nextHarvestId = 1;
+  int _nextGroupId = 1;
+  int _nextEntryId = 1;
+
+  void clear() {
+    harvests.clear();
+    groups.clear();
+    entries.clear();
+    _nextHarvestId = 1;
+    _nextGroupId = 1;
+    _nextEntryId = 1;
+  }
+
+  void seedIfEmpty() {
+    if (harvests.isNotEmpty) return;
+
+    final now = DateTime.now();
+    final h1Id = _nextHarvestId++;
+    harvests.add(
+      Harvest(
+        id: h1Id,
+        name: 'ស្រែខាងកើត ២០២៦ (Phka Rumduol)',
+        harvestDate: now,
+        riceFieldCount: 2.5,
+        notes: 'ស្រូវល្អ ស្ងួត',
+        status: 'in_progress',
+        createdAt: now,
+        updatedAt: now,
+      ),
+    );
+
+    final g1Id = _nextGroupId++;
+    groups.add(WeightGroup(id: g1Id, harvestId: h1Id, groupNumber: 1, createdAt: now));
+    for (final w in [52.5, 51.0, 50.5, 53.0, 49.5]) {
+      entries.add(WeightEntry(id: _nextEntryId++, groupId: g1Id, weight: w, createdAt: now, updatedAt: now));
+    }
+    final g2Id = _nextGroupId++;
+    groups.add(WeightGroup(id: g2Id, harvestId: h1Id, groupNumber: 2, createdAt: now));
+    for (final w in [51.5, 50.0]) {
+      entries.add(WeightEntry(id: _nextEntryId++, groupId: g2Id, weight: w, createdAt: now, updatedAt: now));
+    }
+
+    final h2Id = _nextHarvestId++;
+    harvests.add(
+      Harvest(
+        id: h2Id,
+        name: 'ស្រែខាងត្បូង (Sen Kra Ob)',
+        harvestDate: now.subtract(const Duration(days: 2)),
+        riceFieldCount: 1.8,
+        notes: 'លក់រួចរាល់',
+        status: 'completed',
+        pricePerKg: 1150,
+        currency: 'KHR',
+        createdAt: now.subtract(const Duration(days: 2)),
+        updatedAt: now.subtract(const Duration(days: 1)),
+      ),
+    );
+    final g3Id = _nextGroupId++;
+    groups.add(WeightGroup(id: g3Id, harvestId: h2Id, groupNumber: 1, createdAt: now));
+    for (final w in [50.0, 50.0, 52.0, 48.5, 51.0]) {
+      entries.add(WeightEntry(id: _nextEntryId++, groupId: g3Id, weight: w, createdAt: now, updatedAt: now));
+    }
+  }
+}
+
 class DatabaseService {
   static final DatabaseService instance = DatabaseService._init();
   static Database? _database;
+  final _InMemoryDatabase _memory = _InMemoryDatabase();
 
   DatabaseService._init();
+
+  void seedPreviewDataIfEmpty({bool reset = false}) {
+    if (!kIsWeb) return;
+    if (reset) {
+      _memory.clear();
+    }
+    _memory.seedIfEmpty();
+  }
 
   Future<Database> get database async {
     if (_database != null) return _database!;
@@ -107,6 +190,10 @@ class DatabaseService {
   // -------------------------------------------------------------
 
   Future<void> saveSetting(String key, String value) async {
+    if (kIsWeb) {
+      _memory.settings[key] = value;
+      return;
+    }
     final db = await database;
     await db.insert(
       'app_settings',
@@ -116,6 +203,9 @@ class DatabaseService {
   }
 
   Future<String?> getSetting(String key) async {
+    if (kIsWeb) {
+      return _memory.settings[key];
+    }
     final db = await database;
     final results = await db.query(
       'app_settings',
@@ -133,12 +223,23 @@ class DatabaseService {
   // -------------------------------------------------------------
 
   Future<int> insertHarvest(Harvest harvest) async {
+    if (kIsWeb) {
+      final id = _memory._nextHarvestId++;
+      _memory.harvests.add(harvest.copyWith(id: id, updatedAt: harvest.updatedAt));
+      return id;
+    }
     final db = await database;
     final id = await db.insert('harvest_records', harvest.toMap());
     return id;
   }
 
   Future<int> updateHarvest(Harvest harvest) async {
+    if (kIsWeb) {
+      final idx = _memory.harvests.indexWhere((h) => h.id == harvest.id);
+      if (idx == -1) return 0;
+      _memory.harvests[idx] = harvest.copyWith(updatedAt: DateTime.now());
+      return 1;
+    }
     final db = await database;
     return await db.update(
       'harvest_records',
@@ -149,6 +250,14 @@ class DatabaseService {
   }
 
   Future<int> deleteHarvest(int harvestId) async {
+    if (kIsWeb) {
+      final groupIds = _memory.groups.where((g) => g.harvestId == harvestId).map((g) => g.id).toSet();
+      _memory.entries.removeWhere((e) => groupIds.contains(e.groupId));
+      _memory.groups.removeWhere((g) => g.harvestId == harvestId);
+      final before = _memory.harvests.length;
+      _memory.harvests.removeWhere((h) => h.id == harvestId);
+      return before - _memory.harvests.length;
+    }
     final db = await database;
     return await db.delete(
       'harvest_records',
@@ -158,6 +267,12 @@ class DatabaseService {
   }
 
   Future<Harvest?> getHarvest(int id) async {
+    if (kIsWeb) {
+      for (final h in _memory.harvests) {
+        if (h.id == id) return h;
+      }
+      return null;
+    }
     final db = await database;
     final results = await db.query(
       'harvest_records',
@@ -174,6 +289,20 @@ class DatabaseService {
     String? searchQuery,
     String? statusFilter, // 'all', 'in_progress', 'completed'
   }) async {
+    if (kIsWeb) {
+      final query = searchQuery?.trim().toLowerCase();
+      final filtered = _memory.harvests.where((h) {
+        if (query != null && query.isNotEmpty && !h.name.toLowerCase().contains(query)) {
+          return false;
+        }
+        if (statusFilter != null && statusFilter != 'all' && h.status != statusFilter) {
+          return false;
+        }
+        return true;
+      }).toList()
+        ..sort((a, b) => (b.id ?? 0).compareTo(a.id ?? 0));
+      return filtered;
+    }
     final db = await database;
     String whereClause = '';
     List<dynamic> whereArgs = [];
@@ -204,6 +333,13 @@ class DatabaseService {
   }
 
   Future<void> updateHarvestStatus(int harvestId, String status) async {
+    if (kIsWeb) {
+      final idx = _memory.harvests.indexWhere((h) => h.id == harvestId);
+      if (idx != -1) {
+        _memory.harvests[idx] = _memory.harvests[idx].copyWith(status: status);
+      }
+      return;
+    }
     final db = await database;
     await db.update(
       'harvest_records',
@@ -217,6 +353,25 @@ class DatabaseService {
   }
 
   Future<void> updateHarvestPrice(int harvestId, double? pricePerKg, {String currency = 'KHR'}) async {
+    if (kIsWeb) {
+      final idx = _memory.harvests.indexWhere((h) => h.id == harvestId);
+      if (idx != -1) {
+        final existing = _memory.harvests[idx];
+        _memory.harvests[idx] = Harvest(
+          id: existing.id,
+          name: existing.name,
+          harvestDate: existing.harvestDate,
+          riceFieldCount: existing.riceFieldCount,
+          notes: existing.notes,
+          status: existing.status,
+          pricePerKg: pricePerKg,
+          currency: currency,
+          createdAt: existing.createdAt,
+          updatedAt: DateTime.now(),
+        );
+      }
+      return;
+    }
     final db = await database;
     await db.update(
       'harvest_records',
@@ -236,6 +391,19 @@ class DatabaseService {
 
   /// Get all groups for a harvest, with each group containing its entries in order
   Future<List<WeightGroup>> getGroupsWithEntries(int harvestId) async {
+    if (kIsWeb) {
+      final matchingGroups = _memory.groups
+          .where((g) => g.harvestId == harvestId)
+          .toList()
+        ..sort((a, b) => a.groupNumber.compareTo(b.groupNumber));
+      return matchingGroups.map((g) {
+        final gEntries = _memory.entries
+            .where((e) => e.groupId == g.id)
+            .toList()
+          ..sort((a, b) => (a.id ?? 0).compareTo(b.id ?? 0));
+        return g.copyWith(entries: gEntries);
+      }).toList();
+    }
     final db = await database;
 
     final groupMaps = await db.query(
@@ -267,6 +435,40 @@ class DatabaseService {
   /// - If no group exists or latest has >= 5 entries, automatically creates group N+1.
   /// - Saves to SQLite immediately.
   Future<WeightEntry> addWeightEntry(int harvestId, double weight) async {
+    if (kIsWeb) {
+      final groups = await getGroupsWithEntries(harvestId);
+      final now = DateTime.now();
+      int targetGroupId;
+      if (groups.isEmpty) {
+        targetGroupId = _memory._nextGroupId++;
+        _memory.groups.add(WeightGroup(id: targetGroupId, harvestId: harvestId, groupNumber: 1, createdAt: now));
+      } else {
+        final latest = groups.last;
+        if (latest.entries.length >= 5) {
+          targetGroupId = _memory._nextGroupId++;
+          _memory.groups.add(
+            WeightGroup(
+              id: targetGroupId,
+              harvestId: harvestId,
+              groupNumber: latest.groupNumber + 1,
+              createdAt: now,
+            ),
+          );
+        } else {
+          targetGroupId = latest.id!;
+        }
+      }
+      final entry = WeightEntry(
+        id: _memory._nextEntryId++,
+        groupId: targetGroupId,
+        weight: weight,
+        createdAt: now,
+        updatedAt: now,
+      );
+      _memory.entries.add(entry);
+      _touchMemoryHarvest(harvestId);
+      return entry;
+    }
     final db = await database;
 
     final groups = await getGroupsWithEntries(harvestId);
@@ -318,6 +520,14 @@ class DatabaseService {
   }
 
   Future<void> updateWeightEntry(int entryId, double newWeight, int harvestId) async {
+    if (kIsWeb) {
+      final idx = _memory.entries.indexWhere((e) => e.id == entryId);
+      if (idx != -1) {
+        _memory.entries[idx] = _memory.entries[idx].copyWith(weight: newWeight);
+      }
+      _touchMemoryHarvest(harvestId);
+      return;
+    }
     final db = await database;
     await db.update(
       'weight_entries',
@@ -338,6 +548,16 @@ class DatabaseService {
   }
 
   Future<void> deleteWeightEntry(int entryId, int groupId, int harvestId) async {
+    if (kIsWeb) {
+      _memory.entries.removeWhere((e) => e.id == entryId);
+      final hasRemaining = _memory.entries.any((e) => e.groupId == groupId);
+      if (!hasRemaining) {
+        _memory.groups.removeWhere((g) => g.id == groupId);
+        _renumberMemoryGroups(harvestId);
+      }
+      _touchMemoryHarvest(harvestId);
+      return;
+    }
     final db = await database;
     await db.delete(
       'weight_entries',
@@ -383,6 +603,13 @@ class DatabaseService {
   /// Deletes an entire weight group and all its entries, then re-numbers
   /// subsequent groups to maintain sequential 1, 2, 3... group numbering.
   Future<void> deleteWeightGroup(int groupId, int harvestId) async {
+    if (kIsWeb) {
+      _memory.entries.removeWhere((e) => e.groupId == groupId);
+      _memory.groups.removeWhere((g) => g.id == groupId);
+      _renumberMemoryGroups(harvestId);
+      _touchMemoryHarvest(harvestId);
+      return;
+    }
     final db = await database;
     // 1. Delete all weight entries belonging to this group
     await db.delete(
@@ -431,6 +658,12 @@ class DatabaseService {
   /// Calculates total weight directly from all individual weight entries
   /// strictly avoiding double-counting group subtotals.
   Future<double> getTotalWeightForHarvest(int harvestId) async {
+    if (kIsWeb) {
+      final groupIds = _memory.groups.where((g) => g.harvestId == harvestId).map((g) => g.id).toSet();
+      return _memory.entries
+          .where((e) => groupIds.contains(e.groupId))
+          .fold<double>(0.0, (sum, e) => sum + e.weight);
+    }
     final db = await database;
     final result = await db.rawQuery('''
       SELECT SUM(we.weight) as total_weight
@@ -447,6 +680,16 @@ class DatabaseService {
 
   /// Get home screen dashboard counts
   Future<Map<String, dynamic>> getDashboardCounts() async {
+    if (kIsWeb) {
+      final total = _memory.harvests.length;
+      final inProgress = _memory.harvests.where((h) => h.status == 'in_progress').length;
+      final completed = _memory.harvests.where((h) => h.status == 'completed').length;
+      return {
+        'total': total,
+        'in_progress': inProgress,
+        'completed': completed,
+      };
+    }
     final db = await database;
     final totalResult = await db.rawQuery('SELECT COUNT(*) as count FROM harvest_records');
     final inProgressResult = await db.rawQuery(
@@ -466,6 +709,32 @@ class DatabaseService {
   /// Get distinct weights usually used by the user.
   /// Prioritizes weights used in the current harvest, then across all harvests.
   Future<List<double>> getFrequentWeights({int? harvestId}) async {
+    if (kIsWeb) {
+      final result = <double>[];
+      if (harvestId != null) {
+        final groupIds = _memory.groups.where((g) => g.harvestId == harvestId).map((g) => g.id).toSet();
+        final current = _memory.entries.where((e) => groupIds.contains(e.groupId)).toList().reversed;
+        for (final e in current) {
+          if (!result.contains(e.weight)) {
+            result.add(e.weight);
+            if (result.length >= 6) break;
+          }
+        }
+      }
+      if (result.length < 5) {
+        for (final e in _memory.entries.reversed) {
+          if (!result.contains(e.weight)) {
+            result.add(e.weight);
+            if (result.length >= 6) break;
+          }
+        }
+      }
+      for (final def in [50.0, 51.0, 52.0, 49.0, 48.0]) {
+        if (result.length >= 5) break;
+        if (!result.contains(def)) result.add(def);
+      }
+      return result;
+    }
     final db = await database;
     final List<double> result = [];
 
@@ -522,5 +791,25 @@ class DatabaseService {
     }
 
     return result;
+  }
+
+  void _touchMemoryHarvest(int harvestId) {
+    final idx = _memory.harvests.indexWhere((h) => h.id == harvestId);
+    if (idx != -1) {
+      _memory.harvests[idx] = _memory.harvests[idx].copyWith(updatedAt: DateTime.now());
+    }
+  }
+
+  void _renumberMemoryGroups(int harvestId) {
+    final matching = _memory.groups
+        .where((g) => g.harvestId == harvestId)
+        .toList()
+      ..sort((a, b) => a.groupNumber.compareTo(b.groupNumber));
+    for (int i = 0; i < matching.length; i++) {
+      final idx = _memory.groups.indexWhere((g) => g.id == matching[i].id);
+      if (idx != -1) {
+        _memory.groups[idx] = _memory.groups[idx].copyWith(groupNumber: i + 1);
+      }
+    }
   }
 }

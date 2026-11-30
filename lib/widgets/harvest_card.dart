@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import '../models/harvest.dart';
 import '../services/app_settings_service.dart';
@@ -61,9 +61,10 @@ class HarvestCard extends StatelessWidget {
                     child: Text(
                       harvest.name,
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: 15.5,
                         fontWeight: FontWeight.bold,
                         color: isDark ? Colors.white : const Color(0xFF1B5E20),
+                        height: 1.2,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -71,12 +72,13 @@ class HarvestCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+                    height: 24,
+                    padding: const EdgeInsets.symmetric(horizontal: 7),
                     decoration: BoxDecoration(
                       color: isCompleted
                           ? (isDark ? Colors.green.shade900.withValues(alpha: 0.35) : Colors.green.shade50)
                           : (isDark ? Colors.amber.shade900.withValues(alpha: 0.35) : Colors.amber.shade50),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(8),
                       border: Border.all(
                         color: isCompleted
                             ? (isDark ? Colors.green.shade700 : Colors.green.shade300)
@@ -84,13 +86,14 @@ class HarvestCard extends StatelessWidget {
                         width: 0.8,
                       ),
                     ),
+                    alignment: Alignment.center,
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Icon(
                           isCompleted ? Icons.check_circle : Icons.timelapse,
-                          size: 13,
+                          size: 12,
                           color: isCompleted
                               ? (isDark ? Colors.green.shade300 : Colors.green.shade700)
                               : (isDark ? Colors.amber.shade300 : Colors.amber.shade800),
@@ -101,11 +104,12 @@ class HarvestCard extends StatelessWidget {
                               ? AppSettingsService.instance.tr('completed')
                               : AppSettingsService.instance.tr('in_progress'),
                           style: TextStyle(
-                            fontSize: 11.5,
+                            fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: isCompleted
                                 ? (isDark ? Colors.green.shade200 : Colors.green.shade800)
                                 : (isDark ? Colors.amber.shade200 : Colors.amber.shade900),
+                            height: 1.1,
                           ),
                         ),
                       ],
@@ -113,12 +117,12 @@ class HarvestCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 4),
                   SizedBox(
-                    width: 28,
-                    height: 28,
+                    width: 26,
+                    height: 26,
                     child: PopupMenuButton<String>(
                       icon: Icon(
                         Icons.more_vert,
-                        size: 20,
+                        size: 18,
                         color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
                       ),
                       padding: EdgeInsets.zero,
