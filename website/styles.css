@@ -44,10 +44,10 @@ html {
 }
 
 body {
-  font-family: 'Inter', 'Noto Sans Khmer', system-ui, -apple-system, sans-serif;
+  font-family: 'Noto Sans Khmer', 'Inter', system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.65;
+  line-height: 1.7;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -143,6 +143,26 @@ a:hover {
 
 .btn-pill:hover {
   border-color: var(--primary);
+}
+
+.btn-nav-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #1b5e20;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.22);
+}
+
+.btn-nav-download:hover {
+  background: #2e7d32;
+  color: #ffffff;
+  text-decoration: none;
 }
 
 /* Update Toast */

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rice Weight Manager - Web App (PWA) &amp; Android APK Download</title>
-  <meta name="description" content="An application for recording and managing rice harvest weights. Install Rice Weight Manager as a PWA or download the Android APK (v1.1.0)." />
+  <title>កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ - Web App (PWA) និងទាញយក Android APK</title>
+  <meta name="description" content="កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ និងគណនាតម្លៃលក់។ ប្រើជា Web App (PWA) ឬទាញយក Android APK (v1.1.0)។" />
   <meta name="theme-color" content="#1B5E20" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -28,18 +28,24 @@
     <div class="container nav-inner">
       <a class="brand" href="index.html">
         <img src="assets/app_logo.png" alt="Rice Weight Manager Logo" />
-        <span>Rice Weight Manager</span>
+        <span data-i18n="brand_name">គ្រប់គ្រងទម្ងន់ស្រូវ</span>
       </a>
       <nav class="nav-links">
-        <a href="#webapp" data-i18n="nav_webapp">Web App (PWA)</a>
-        <a href="#apk" data-i18n="nav_apk">Android APK</a>
+        <a href="#webapp" data-i18n="nav_webapp">កម្មវិធី Web</a>
+        <a href="#apk" data-i18n="nav_apk">ទាញយក APK</a>
         <a href="#features" data-i18n="nav_features">មុខងារ</a>
         <a href="#storage" data-i18n="nav_storage">ការរក្សាទុកទិន្នន័យ</a>
         <a href="about.html" data-i18n="nav_about">អំពីយើង</a>
       </nav>
       <div class="nav-actions">
+        <a
+          class="btn-nav-download"
+          href="https://github.com/Roeurn-007/Rice_weight_manager/releases/download/v1.1.0/rice-weight-manager.apk"
+          download="rice-weight-manager.apk"
+          data-i18n="nav_download_btn"
+        >⬇️ ទាញយក APK</a>
         <button id="langToggle" class="btn-pill" type="button">🇰🇭 ខ្មែរ / EN</button>
-        <button id="themeToggle" class="btn-pill" type="button">🌙 Dark</button>
+        <button id="themeToggle" class="btn-pill" type="button">🌙 ងងឹត</button>
       </div>
     </div>
   </header>
@@ -50,12 +56,12 @@
       <div class="container hero-grid">
         <div>
           <div class="badge-row">
-            <span class="badge" data-i18n="hero_badge">Offline ១០០% · SQLite (Android) &amp; IndexedDB (Web)</span>
-            <span class="badge secondary-badge">Version v1.1.0</span>
+            <span class="badge" data-i18n="hero_badge">ប្រើ Offline ១០០% · SQLite (Android) និង IndexedDB (Web)</span>
+            <span class="badge secondary-badge" data-i18n="version_badge">កំណែទម្រង់ v1.1.0</span>
           </div>
-          <h1 data-i18n="hero_title">Rice Weight Manager</h1>
+          <h1 data-i18n="hero_title">កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ (Rice Weight Manager)</h1>
           <p class="hero-desc" data-i18n="hero_desc">
-            កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ និងគណនាតម្លៃលក់ សម្រាប់កសិករ អ្នកម៉ៅការច្រូតកាត់ និងរោងម៉ាស៊ីនកិនស្រូវ។ អ្នកអាចជ្រើសរើសប្រើជា Web App (ដំឡើង PWA លើ Android / iPhone) ឬទាញយកឯកសារ Android APK។
+            កម្មវិធីសម្រាប់កត់ត្រាទម្ងន់បាវស្រូវ និងគណនាតម្លៃលក់ សម្រាប់កសិករ អ្នកម៉ៅការច្រូតកាត់ និងរោងម៉ាស៊ីនកិនស្រូវ។ អ្នកអាចជ្រើសរើសប្រើជា Web App (ដំឡើង PWA លើ Android / iPhone) ឬទាញយកឯកសារ Android APK។
           </p>
 
           <!-- Two Clear Choices -->
@@ -63,10 +69,10 @@
             <!-- Option 1: Use Web App (PWA) -->
             <div class="option-card featured">
               <div>
-                <span class="option-tag" data-i18n="opt1_tag">ជម្រើសទី ១ · Option 1</span>
+                <span class="option-tag" data-i18n="opt1_tag">ជម្រើសទី ១</span>
                 <h2 data-i18n="opt1_title">ប្រើ Web App (PWA)</h2>
                 <p data-i18n="opt1_desc">
-                  បើកកម្មវិធី Rice Weight Manager ផ្ទាល់លើ Browser ឬដំឡើងជា App លើអេក្រង់ទូរស័ព្ទ Android និង iPhone។
+                  បើកកម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវផ្ទាល់លើ Browser ឬដំឡើងជា App លើអេក្រង់ទូរស័ព្ទ Android និង iPhone។
                 </p>
               </div>
               <div class="option-actions">
@@ -84,7 +90,7 @@
             <!-- Option 2: Download Android APK -->
             <div class="option-card">
               <div>
-                <span class="option-tag" data-i18n="opt2_tag">ជម្រើសទី ២ · Option 2</span>
+                <span class="option-tag" data-i18n="opt2_tag">ជម្រើសទី ២</span>
                 <h2 data-i18n="opt2_title">ទាញយក Android APK</h2>
                 <p data-i18n="opt2_desc">
                   សម្រាប់ទូរស័ព្ទ Android៖ ទាញយកឯកសារដំឡើង APK ផ្លូវការ ដើម្បីប្រើជាកម្មវិធី Android ដើមជាមួយ SQLite។
@@ -98,7 +104,7 @@
                   download="rice-weight-manager.apk"
                   data-i18n="download_apk_btn"
                 >
-                  ⬇️ Download Android APK
+                  ⬇️ ទាញយក Android APK
                 </a>
                 <a
                   class="btn-outline"
@@ -107,12 +113,10 @@
                   rel="noopener noreferrer"
                   data-i18n="all_releases_btn"
                 >
-                  មើលកំណែទម្រង់ទាំងអស់ (GitHub Releases)
+                  មើលកំណែទម្រង់ទាំងអស់ (GitHub)
                 </a>
                 <div class="meta-line">
-                  <span>Rice Weight Manager</span>
-                  <span>· v1.1.0</span>
-                  <span>· Android APK</span>
+                  <span data-i18n="apk_meta_line">កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ · កំណែ v1.1.0 · Android APK</span>
                 </div>
               </div>
             </div>
@@ -291,8 +295,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>Rice Weight Manager</strong> ·
-        <a href="https://github.com/Roeurn-007/Rice_weight_manager" target="_blank" rel="noopener noreferrer">GitHub Repository</a> ·
+        <strong data-i18n="brand_name">គ្រប់គ្រងទម្ងន់ស្រូវ</strong> ·
+        <a href="https://github.com/Roeurn-007/Rice_weight_manager" target="_blank" rel="noopener noreferrer" data-i18n="footer_github">កូដគម្រោង GitHub</a> ·
+        <span data-i18n="developed_by">អភិវឌ្ឍដោយ</span>
         <a href="https://roeurn-rors.vercel.app/" target="_blank" rel="noopener noreferrer">Roeurn Rors</a>
       </div>
       <div class="footer-links">

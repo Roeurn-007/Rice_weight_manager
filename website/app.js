@@ -1,52 +1,57 @@
 const TRANSLATIONS = {
   km: {
+    page_title: 'កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ - Web App (PWA) និងទាញយក Android APK',
+    brand_name: 'គ្រប់គ្រងទម្ងន់ស្រូវ',
+    nav_download_btn: '⬇️ ទាញយក APK',
     sw_update_text: 'មានកំណែទម្រង់ថ្មីសម្រាប់ Web App។',
     sw_update_btn: 'ផ្ទុកឡើងវិញ',
-    nav_webapp: 'Web App (PWA)',
-    nav_apk: 'Android APK',
+    nav_webapp: 'កម្មវិធី Web',
+    nav_apk: 'ទាញយក APK',
     nav_features: 'មុខងារ',
     nav_storage: 'ការរក្សាទុកទិន្នន័យ',
     nav_about: 'អំពីយើង',
-    hero_badge: 'Offline ១០០% · SQLite (Android) & IndexedDB (Web)',
-    hero_title: 'Rice Weight Manager',
+    hero_badge: 'ប្រើ Offline ១០០% · SQLite (Android) និង IndexedDB (Web)',
+    version_badge: 'កំណែទម្រង់ v1.1.0',
+    hero_title: 'កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ (Rice Weight Manager)',
     hero_desc:
-      'កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ និងគណនាតម្លៃលក់ សម្រាប់កសិករ អ្នកម៉ៅការច្រូតកាត់ និងរោងម៉ាស៊ីនកិនស្រូវ។ អ្នកអាចជ្រើសរើសប្រើជា Web App (ដំឡើង PWA លើ Android / iPhone) ឬទាញយកឯកសារ Android APK។',
-    opt1_tag: 'ជម្រើសទី ១ · Option 1',
+      'កម្មវិធីសម្រាប់កត់ត្រាទម្ងន់បាវស្រូវ និងគណនាតម្លៃលក់ សម្រាប់កសិករ អ្នកម៉ៅការច្រូតកាត់ និងរោងម៉ាស៊ីនកិនស្រូវ។ អ្នកអាចជ្រើសរើសប្រើជា Web App (ដំឡើង PWA លើ Android / iPhone) ឬទាញយកឯកសារ Android APK។',
+    opt1_tag: 'ជម្រើសទី ១',
     opt1_title: 'ប្រើ Web App (PWA)',
     opt1_desc:
-      'បើកកម្មវិធី Rice Weight Manager ផ្ទាល់លើ Browser ឬដំឡើងជា App លើអេក្រង់ទូរស័ព្ទ Android និង iPhone។',
+      'បើកកម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវផ្ទាល់លើ Browser ឬដំឡើងជា App លើអេក្រង់ទូរស័ព្ទ Android និង iPhone។',
     open_webapp_btn: 'បើក Web App ឥឡូវនេះ',
     install_app_btn: 'ដំឡើង App (Install PWA)',
-    install_app_done: '✓ បានដំឡើងរួចរាល់ (Installed)',
-    opt2_tag: 'ជម្រើសទី ២ · Option 2',
+    install_app_done: '✓ បានដំឡើងរួចរាល់',
+    opt2_tag: 'ជម្រើសទី ២',
     opt2_title: 'ទាញយក Android APK',
     opt2_desc:
       'សម្រាប់ទូរស័ព្ទ Android៖ ទាញយកឯកសារដំឡើង APK ផ្លូវការ ដើម្បីប្រើជាកម្មវិធី Android ដើមជាមួយ SQLite។',
-    download_apk_btn: '⬇️ Download Android APK',
-    all_releases_btn: 'មើលកំណែទម្រង់ទាំងអស់ (GitHub Releases)',
+    download_apk_btn: '⬇️ ទាញយក Android APK',
+    all_releases_btn: 'មើលកំណែទម្រង់ទាំងអស់ (GitHub)',
+    apk_meta_line: 'កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ · កំណែ v1.1.0 · Android APK',
     qr_label: 'ស្កេនដើម្បីទាញយក APK',
     tab_home: 'អេក្រង់ដើម',
     tab_entry: 'បញ្ចូលទម្ងន់',
     tab_price: 'គណនាតម្លៃ',
     tab_receipt: 'វិក្កយបត្រ',
     tab_settings: 'ការកំណត់',
-    features_title: 'មុខងារសំខាន់ៗរបស់ Rice Weight Manager',
-    features_sub: 'រចនាឡើងសម្រាប់ភាពរហ័ស ងាយស្រួលប្រើនៅវាលស្រែ និងរក្សាទុកទិន្នន័យលើឧបករណ៍ផ្ទាល់។',
+    features_title: 'មុខងារសំខាន់ៗរបស់កម្មវិធី',
+    features_sub: 'រចនាឡើងដើម្បីភាពរហ័ស ងាយស្រួលប្រើនៅវាលស្រែ និងរក្សាទុកទិន្នន័យលើឧបករណ៍ផ្ទាល់។',
     f1_title: 'បញ្ចូលទម្ងន់លឿនឥតទាក់',
-    f1_desc: 'មានប៊ូតុង Quick Chips ទម្ងន់ដែលធ្លាប់ប្រើញឹកញាប់ និងគ្មាន Popup បាំងអេក្រង់។',
+    f1_desc: 'មានប៊ូតុង Quick Chips ទម្ងន់ដែលធ្លាប់ប្រើញឹកញាប់ និងគ្មានផ្ទាំងលោតបាំងអេក្រង់។',
     f2_title: 'រៀបចំក្រុម ៥ បាវស្វ័យប្រវត្តិ',
-    f2_desc: 'គណនាសរុបរងតាមក្រុម (Subtotal) និងសរុបរួមជាគីឡូក្រាម (Kg) និងតោន (T)។',
+    f2_desc: 'គណនាសរុបរងតាមក្រុម និងសរុបរួមជាគីឡូក្រាម (Kg) និងតោន (T)។',
     f3_title: 'គណនាតម្លៃ រៀល ឬ ដុល្លារ',
     f3_desc: 'កំណត់តម្លៃតាម ១ គីឡូក្រាម ឬ ១ តោន បំប្លែងតម្លៃដោយស្វ័យប្រវត្តិ។',
-    f4_title: 'វិក្កយបត្រស្អាត Share ទៅ Telegram',
+    f4_title: 'វិក្កយបត្រស្អាត ផ្ញើទៅ Telegram',
     f4_desc: 'ចម្លង ឬផ្ញើវិក្កយបត្រថ្លឹងស្រូវដែលមានបន្ទាត់ស្អាត មិនធ្លាក់បន្ទាត់។',
     f5_title: 'ប្រើ Offline បាន',
     f5_desc: 'Android ប្រើ SQLite ក្នុងម៉ាស៊ីន និង Web App ប្រើ IndexedDB + Service Worker សម្រាប់ប្រើ Offline បន្ទាប់ពី Cache រួច។',
-    f6_title: 'ភាសាខ្មែរ-អង់គ្លេស & Dark Mode',
+    f6_title: 'ភាសាខ្មែរ-អង់គ្លេស និងពន្លឺ/ងងឹត',
     f6_desc: 'ប្តូរភាសា និងពន្លឺ/ងងឹតបានភ្លាមៗ សមស្របទាំងពេលថ្ងៃ និងពេលយប់។',
-    pwa_section_title: 'ដំឡើង Web App (PWA) លើ Android & iPhone',
+    pwa_section_title: 'ដំឡើង Web App (PWA) លើ Android និង iPhone',
     pwa_section_desc:
-      'ការដំឡើង PWA នឹងបន្ថែមកម្មវិធី Rice Weight Manager ពិតប្រាកដ (មិនមែនទំព័រណែនាំនេះទេ) ទៅលើ Home Screen របស់អ្នក ក្នុងទម្រង់ Standalone ដូច App ដើម។',
+      'ការដំឡើង PWA នឹងបន្ថែមកម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវពិតប្រាកដ (មិនមែនទំព័រណែនាំនេះទេ) ទៅលើអេក្រង់ដើមរបស់អ្នក ក្នុងទម្រង់ Standalone ដូច App ដើម។',
     pwa_android_step:
       'Android (Chrome / Edge): ចុចប៊ូតុង "ដំឡើង App (Install PWA)" ខាងលើ ឬបើក Web App រួចចុច Install app។',
     pwa_ios_step:
@@ -56,33 +61,40 @@ const TRANSLATIONS = {
     apk_section_title: 'ទាញយក Android APK (v1.1.0)',
     apk_section_desc:
       'កម្មវិធី Android APK ផ្លូវការសម្រាប់ Rice Weight Manager កំណែ v1.1.0 ដំណើរការ Offline ១០០% ជាមួយ SQLite។',
-    apk_step1: 'ទាញយកឯកសារ APK (Download the APK)។',
-    apk_step2: 'បើកឯកសារដែលបានទាញយក (Open the downloaded file)។',
-    apk_step3: 'ធ្វើតាមការណែនាំដំឡើងរបស់ Android (Allow unknown apps if prompted)។',
-    apk_step4: 'បើកកម្មវិធី Rice Weight Manager ដើម្បីចាប់ផ្តើមប្រើ។',
-    storage_title: 'ភាពខុសគ្នានៃការរក្សាទុកទិន្នន័យ (Android vs Web PWA)',
+    apk_step1: 'ចុចទាញយកឯកសារ APK។',
+    apk_step2: 'បើកឯកសារ APK ដែលបានទាញយក។',
+    apk_step3: 'ធ្វើតាមការណែនាំដំឡើងរបស់ Android (បើកអនុញ្ញាតការដំឡើងប្រសិនបើសួរ)។',
+    apk_step4: 'បើកកម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ ដើម្បីចាប់ផ្តើមប្រើប្រាស់។',
+    storage_title: 'ភាពខុសគ្នានៃការរក្សាទុកទិន្នន័យ (Android និង Web PWA)',
     storage_sub: 'ទិន្នន័យការច្រូតកាត់ទាំងអស់រក្សាទុកនៅលើឧបករណ៍នីមួយៗផ្ទាល់។',
     storage_android_title: 'Android APK (SQLite Database)',
     storage_android_desc:
-      'ប្រើ SQLite (sqflite) ផ្ទាល់ក្នុងទូរស័ព្ទ Android។ ទិន្នន័យនៅគង់វង្សរហូត ទោះបីបិទបើកទូរស័ព្ទ ឬគ្មានអ៊ីនធឺណិតជារៀងរហូត។',
-    storage_web_title: 'Web App / PWA (IndexedDB + Service Worker)',
+      'ប្រើ SQLite ផ្ទាល់ក្នុងទូរស័ព្ទ Android។ ទិន្នន័យនៅគង់វង្សរហូត ទោះបីបិទបើកទូរស័ព្ទ ឬគ្មានអ៊ីនធឺណិតជារៀងរហូត។',
+    storage_web_title: 'Web App / PWA (IndexedDB និង Service Worker)',
     storage_web_desc:
       'ប្រើ IndexedDB ក្នុង Browser ដើម្បីរក្សាទុកការច្រូតកាត់ និងទម្ងន់បាវ ទោះ Refresh Browser ក៏មិនបាត់បង់ដែរ។ ទិន្នន័យនៅលើឧបករណ៍ផ្សេងគ្នាមិន Sync ដោយស្វ័យប្រវត្តិទេ ហើយការលុប Browser site data នឹងលុបទិន្នន័យ Web ផងដែរ។',
+    footer_github: 'កូដគម្រោង GitHub',
+    developed_by: 'អភិវឌ្ឍដោយ',
     footer_about: 'អំពីយើង',
     footer_privacy: 'គោលការណ៍ឯកជនភាព',
     footer_terms: 'លក្ខខណ្ឌប្រើប្រាស់',
     footer_contact: 'ទំនាក់ទំនង',
-    pwa_status_ready: 'Browser នេះគាំទ្រការដំឡើង PWA។ ចុច "ដំឡើង App (Install PWA)" ដើម្បីដំឡើង Rice Weight Manager។',
-    pwa_status_installed: 'កម្មវិធី Rice Weight Manager ត្រូវបានដំឡើងរួចហើយលើឧបករណ៍នេះ។',
+    theme_dark_btn: '🌙 ងងឹត',
+    theme_light_btn: '☀️ ភ្លឺ',
+    pwa_status_ready: 'Browser នេះគាំទ្រការដំឡើង PWA។ ចុច "ដំឡើង App (Install PWA)" ដើម្បីដំឡើងកម្មវិធី។',
+    pwa_status_installed: 'កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ ត្រូវបានដំឡើងរួចហើយលើឧបករណ៍នេះ។',
     pwa_status_dismissed: 'ការដំឡើងត្រូវបានបោះបង់។ អ្នកអាចចុច "ដំឡើង App" ម្តងទៀត ឬបើក Web App ផ្ទាល់។',
     pwa_status_ios:
-      'សម្រាប់ iPhone / iPad៖ 1) ចុច "បើក Web App ឥឡូវនេះ" ក្នុង Safari 2) ចុចប៊ូតុង Share 3) ជ្រើស "Add to Home Screen"។',
+      'សម្រាប់ iPhone / iPad៖ ១) ចុច "បើក Web App ឥឡូវនេះ" ក្នុង Safari ២) ចុចប៊ូតុង Share ៣) ជ្រើស "Add to Home Screen"។',
     pwa_status_unsupported:
       'Browser នេះមិនផ្តល់ Native Install Prompt ទេ។ សូមប្រើ Chrome/Edge លើ Android/Desktop ឬ Safari លើ iPhone ឬចុច "បើក Web App ឥឡូវនេះ"។',
-    offline_ready_yes: '✓ Offline cache រួចរាល់សម្រាប់ Rice Weight Manager Web App។',
-    offline_ready_no: 'បើក Web App យ៉ាងតិច ១ ដងពេលមានអ៊ីនធឺណិត ដើម្បី Cache សម្រាប់ប្រើ Offline។',
+    offline_ready_yes: '✓ ឯកសារ Offline Cache រួចរាល់សម្រាប់កម្មវិធី Web App។',
+    offline_ready_no: 'សូមបើក Web App យ៉ាងតិច ១ ដងពេលមានអ៊ីនធឺណិត ដើម្បី Cache សម្រាប់ប្រើ Offline។',
   },
   en: {
+    page_title: 'Rice Weight Manager - Web App (PWA) & Android APK Download',
+    brand_name: 'Rice Weight Manager',
+    nav_download_btn: '⬇️ Download APK',
     sw_update_text: 'A new version of the Web App is ready.',
     sw_update_btn: 'Reload',
     nav_webapp: 'Web App (PWA)',
@@ -91,6 +103,7 @@ const TRANSLATIONS = {
     nav_storage: 'Offline Storage',
     nav_about: 'About',
     hero_badge: 'Offline Capable · SQLite (Android) & IndexedDB (Web)',
+    version_badge: 'Version v1.1.0',
     hero_title: 'Rice Weight Manager',
     hero_desc:
       'An application for recording and managing rice harvest weights. Choose between using the Rice Weight Manager Web App (installable PWA on Android & iPhone) or downloading the official Android APK.',
@@ -107,6 +120,7 @@ const TRANSLATIONS = {
       'For Android phones: download the official Rice Weight Manager APK (v1.1.0) with native SQLite offline storage.',
     download_apk_btn: '⬇️ Download Android APK',
     all_releases_btn: 'View All Versions (GitHub Releases)',
+    apk_meta_line: 'Rice Weight Manager · v1.1.0 · Android APK',
     qr_label: 'Scan to download APK',
     tab_home: 'Dashboard',
     tab_entry: 'Weight Entry',
@@ -151,10 +165,14 @@ const TRANSLATIONS = {
     storage_web_title: 'Web App / PWA (IndexedDB + Service Worker)',
     storage_web_desc:
       'Uses browser IndexedDB so harvests, 5-sack groups, prices, and settings survive page refreshes and work offline once cached. Records stored on one browser/device will not sync automatically to another device, and clearing browser site data removes local web records.',
+    footer_github: 'GitHub Repository',
+    developed_by: 'Developed by',
     footer_about: 'About',
     footer_privacy: 'Privacy Policy',
     footer_terms: 'Terms of Use',
     footer_contact: 'Contact',
+    theme_dark_btn: '🌙 Dark',
+    theme_light_btn: '☀️ Light',
     pwa_status_ready: 'Install prompt is ready. Click "Install App" to install Rice Weight Manager.',
     pwa_status_installed: 'Rice Weight Manager is already installed on this device.',
     pwa_status_dismissed: 'Install prompt dismissed. You can click "Install App" again or tap "Open Web App".',
@@ -263,12 +281,14 @@ function applyLanguage(lang) {
   localStorage.setItem('rwm_lang', lang);
   document.documentElement.lang = lang;
   const dict = TRANSLATIONS[lang] || TRANSLATIONS.km;
+  if (dict.page_title) document.title = dict.page_title;
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (dict[key]) el.textContent = dict[key];
   });
   const langBtn = document.getElementById('langToggle');
   if (langBtn) langBtn.textContent = lang === 'km' ? '🇰🇭 ខ្មែរ / EN' : '🇬🇧 EN / ខ្មែរ';
+  applyTheme(currentTheme);
   updatePwaUi();
 }
 
@@ -277,7 +297,7 @@ function applyTheme(theme) {
   localStorage.setItem('rwm_theme', theme);
   document.documentElement.setAttribute('data-theme', theme);
   const themeBtn = document.getElementById('themeToggle');
-  if (themeBtn) themeBtn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+  if (themeBtn) themeBtn.textContent = theme === 'dark' ? t('theme_light_btn') : t('theme_dark_btn');
 }
 
 async function handleInstallClick() {
