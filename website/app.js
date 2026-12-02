@@ -8,8 +8,29 @@ const TRANSLATIONS = {
     nav_webapp: 'កម្មវិធី Web',
     nav_apk: 'ទាញយក APK',
     nav_features: 'មុខងារ',
+    nav_mission: 'បេសកកម្ម',
     nav_storage: 'ការរក្សាទុក',
-    nav_about: 'អំពីយើង',
+    nav_contact: 'ទំនាក់ទំនង',
+    mv_title: 'បេសកកម្ម និង ចក្ខុវិស័យ',
+    mv_sub: 'គោលដៅរបស់យើងសម្រាប់កសិករ និងសហគមន៍កសិកម្ម។',
+    mission_title: 'បេសកកម្ម (Mission)',
+    mission_desc:
+      'ផ្តល់ជូនកសិករ អ្នកម៉ៅការច្រូតកាត់ និងរោងម៉ាស៊ីនកិនស្រូវ នូវឧបករណ៍កត់ត្រាទម្ងន់ស្រូវ និងគណនាតម្លៃ ដែលងាយស្រួល លឿន ត្រឹមត្រូវ និងប្រើ Offline ១០០% ដោយឥតគិតថ្លៃ។',
+    vision_title: 'ចក្ខុវិស័យ (Vision)',
+    vision_desc:
+      'ជួយលើកកម្ពស់វិស័យកសិកម្មកម្ពុជា ឱ្យប្រើប្រាស់បច្ចេកវិទ្យាឌីជីថលប្រកបដោយទំនុកចិត្ត តម្លាភាព និងកាត់បន្ថយកំហុសក្នុងការគណនាទិន្នផលស្រូវ។',
+    contact_title: 'ទំនាក់ទំនង និង មតិកែលម្អ',
+    contact_sub: 'ផ្ញើសារ ឬសំណូមពរមកកាន់យើង ដើម្បីជួយអភិវឌ្ឍកម្មវិធីឱ្យកាន់តែប្រសើរ។',
+    form_name: 'ឈ្មោះរបស់អ្នក',
+    form_email: 'អ៊ីមែល (Email)',
+    form_message: 'សារ ឬ មតិកែលម្អ',
+    form_submit: 'ផ្ញើសារ',
+    form_sending: 'កំពុងផ្ញើ...',
+    form_success: '✓ សារត្រូវបានផ្ញើដោយជោគជ័យ! អរគុណសម្រាប់មតិកែលម្អរបស់អ្នក។',
+    form_error: 'មិនអាចផ្ញើសារបានទេ។ សូមពិនិត្យ Formspree ID ឬការតភ្ជាប់អ៊ីនធឺណិត។',
+    dev_card_title: 'អ្នកអភិវឌ្ឍន៍កម្មវិធី',
+    dev_card_desc:
+      'បង្កើត និងរចនាដោយ Roeurn Rors។ ទិន្នន័យការច្រូតកាត់របស់អ្នកទាំងអស់រក្សាទុកជាឯកជនលើឧបករណ៍ផ្ទាល់។',
     hero_badge: 'ប្រើ Offline ១០០%',
     version_badge: 'កំណែ v1.1.0',
     hero_title: 'កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ',
@@ -87,8 +108,29 @@ const TRANSLATIONS = {
     nav_webapp: 'Web App',
     nav_apk: 'Android APK',
     nav_features: 'Features',
+    nav_mission: 'Mission',
     nav_storage: 'Storage',
-    nav_about: 'About',
+    nav_contact: 'Contact',
+    mv_title: 'Mission & Vision',
+    mv_sub: 'Our commitment to farmers and rice mill communities.',
+    mission_title: 'Mission',
+    mission_desc:
+      'Empower farmers, harvest contractors, and rice mills with a free, fast, accurate, 100% offline tool for weighing rice sacks and calculating fair harvest totals.',
+    vision_title: 'Vision',
+    vision_desc:
+      'Bring reliable, transparent digital record-keeping to Cambodian agriculture and reduce manual calculation errors.',
+    contact_title: 'Contact & Feedback',
+    contact_sub: 'Send a message or suggestion to help us improve Rice Weight Manager.',
+    form_name: 'Your Name',
+    form_email: 'Email',
+    form_message: 'Message / Feedback',
+    form_submit: 'Send Message',
+    form_sending: 'Sending...',
+    form_success: '✓ Message sent! Thank you for your feedback.',
+    form_error: 'Could not send message. Please check your Formspree ID or connection.',
+    dev_card_title: 'Developer',
+    dev_card_desc:
+      'Built by Roeurn Rors. All harvest records stay private on your device.',
     hero_badge: '100% Offline Capable',
     version_badge: 'Version v1.1.0',
     hero_title: 'Rice Weight Manager',
@@ -413,7 +455,52 @@ function setupControls() {
   updatePwaUi();
 }
 
+function setupContactForm() {
+  const form = document.getElementById('contactForm');
+  const statusEl = document.getElementById('contactStatus');
+  const submitBtn = document.getElementById('contactSubmitBtn');
+  if (!form || !statusEl) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const action = form.getAttribute('action') || '';
+    if (action.includes('YOUR_FORM_ID')) {
+      statusEl.style.display = 'flex';
+      statusEl.className = 'status-box info';
+      statusEl.textContent = t('form_error');
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    statusEl.style.display = 'flex';
+    statusEl.className = 'status-box';
+    statusEl.textContent = t('form_sending');
+
+    try {
+      const res = await fetch(action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (res.ok) {
+        form.reset();
+        statusEl.className = 'status-box';
+        statusEl.textContent = t('form_success');
+      } else {
+        statusEl.className = 'status-box info';
+        statusEl.textContent = t('form_error');
+      }
+    } catch (_) {
+      statusEl.className = 'status-box info';
+      statusEl.textContent = t('form_error');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   setupControls();
+  setupContactForm();
   setupServiceWorker();
 });

@@ -34,8 +34,9 @@
         <a href="#webapp" data-i18n="nav_webapp">កម្មវិធី Web</a>
         <a href="#apk" data-i18n="nav_apk">ទាញយក APK</a>
         <a href="#features" data-i18n="nav_features">មុខងារ</a>
+        <a href="#mission" data-i18n="nav_mission">បេសកកម្ម</a>
         <a href="#storage" data-i18n="nav_storage">ការរក្សាទុក</a>
-        <a href="about.html" data-i18n="nav_about">អំពីយើង</a>
+        <a href="#contact" data-i18n="nav_contact">ទំនាក់ទំនង</a>
       </nav>
       <div class="nav-actions">
         <button id="themeToggle" class="btn-icon-only" type="button" aria-label="Toggle theme" title="Toggle theme">
@@ -310,6 +311,40 @@
       </div>
     </section>
 
+    <!-- Mission & Vision -->
+    <section id="mission" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="mv_title">បេសកកម្ម និង ចក្ខុវិស័យ</h2>
+          <p data-i18n="mv_sub">គោលដៅរបស់យើងសម្រាប់កសិករ និងសហគមន៍កសិកម្ម។</p>
+        </div>
+        <div class="two-col">
+          <article class="card">
+            <div class="option-head">
+              <div class="option-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
+              <h3 data-i18n="mission_title">បេសកកម្ម (Mission)</h3>
+            </div>
+            <p data-i18n="mission_desc">
+              ផ្តល់ជូនកសិករ អ្នកម៉ៅការច្រូតកាត់ និងរោងម៉ាស៊ីនកិនស្រូវ នូវឧបករណ៍កត់ត្រាទម្ងន់ស្រូវ និងគណនាតម្លៃ ដែលងាយស្រួល លឿន ត្រឹមត្រូវ និងប្រើ Offline ១០០% ដោយឥតគិតថ្លៃ។
+            </p>
+          </article>
+          <article class="card">
+            <div class="option-head">
+              <div class="option-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <h3 data-i18n="vision_title">ចក្ខុវិស័យ (Vision)</h3>
+            </div>
+            <p data-i18n="vision_desc">
+              ជួយលើកកម្ពស់វិស័យកសិកម្មកម្ពុជា ឱ្យប្រើប្រាស់បច្ចេកវិទ្យាឌីជីថលប្រកបដោយទំនុកចិត្ត តម្លាភាព និងកាត់បន្ថយកំហុសក្នុងការគណនាទិន្នផលស្រូវ។
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Storage & Offline Explanation -->
     <section id="storage" class="section">
       <div class="container">
@@ -339,6 +374,64 @@
         </div>
       </div>
     </section>
+
+    <!-- Contact / Feedback Form (Formspree) -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="contact_title">ទំនាក់ទំនង និង មតិកែលម្អ</h2>
+          <p data-i18n="contact_sub">ផ្ញើសារ ឬសំណូមពរមកកាន់យើង ដើម្បីជួយអភិវឌ្ឍកម្មវិធីឱ្យកាន់តែប្រសើរ។</p>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <!-- Replace YOUR_FORM_ID with your Formspree form ID from https://formspree.io -->
+            <form id="contactForm" class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <div class="form-group">
+                <label for="contactName" data-i18n="form_name">ឈ្មោះរបស់អ្នក</label>
+                <input id="contactName" name="name" type="text" required placeholder="ឧ. សុខា" />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail" data-i18n="form_email">អ៊ីមែល (Email)</label>
+                <input id="contactEmail" name="email" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label for="contactMessage" data-i18n="form_message">សារ ឬ មតិកែលម្អ</label>
+                <textarea id="contactMessage" name="message" rows="4" required placeholder="សរសេរមតិរបស់អ្នកនៅទីនេះ..."></textarea>
+              </div>
+              <button id="contactSubmitBtn" class="btn-primary" type="submit">
+                <svg class="icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span data-i18n="form_submit">ផ្ញើសារ</span>
+              </button>
+              <div id="contactStatus" class="status-box" style="display: none;" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="option-head">
+              <div class="option-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <h3 data-i18n="dev_card_title">អ្នកអភិវឌ្ឍន៍កម្មវិធី</h3>
+              </div>
+            </div>
+            <p data-i18n="dev_card_desc">
+              បង្កើត និងរចនាដោយ Roeurn Rors។ ទិន្នន័យការច្រូតកាត់របស់អ្នកទាំងអស់រក្សាទុកជាឯកជនលើឧបករណ៍ផ្ទាល់។
+            </p>
+            <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+              <a class="btn-outline" href="https://roeurn-rors.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>roeurn-rors.vercel.app</span>
+              </a>
+              <a class="btn-outline" href="https://github.com/Roeurn-007/Rice_weight_manager" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                <span>GitHub: Roeurn-007/Rice_weight_manager</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -351,10 +444,9 @@
       </div>
       <div class="footer-links">
         <a href="./app/" data-i18n="open_webapp_btn">បើក Web App</a>
-        <a href="about.html" data-i18n="footer_about">អំពីយើង</a>
-        <a href="privacy.html" data-i18n="footer_privacy">ឯកជនភាព</a>
-        <a href="terms.html" data-i18n="footer_terms">លក្ខខណ្ឌ</a>
-        <a href="contact.html" data-i18n="footer_contact">ទំនាក់ទំនង</a>
+        <a href="#mission" data-i18n="nav_mission">បេសកកម្ម</a>
+        <a href="#storage" data-i18n="nav_storage">ឯកជនភាព</a>
+        <a href="#contact" data-i18n="nav_contact">ទំនាក់ទំនង</a>
       </div>
     </div>
   </footer>
