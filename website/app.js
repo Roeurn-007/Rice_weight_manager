@@ -253,6 +253,11 @@ function updatePwaUi(overrideStatusKey = null) {
   }
 }
 
+const FLAG_KH_SVG = `<svg class="flag-svg" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#032EA1"/><rect y="5" width="30" height="10" fill="#E00025"/><path d="M10 14h10v-1.5h-1v-2l-1-1.5v-1h-1v1l-1-1.5-1 1.5h-1v-1h-1v1.5l-1 2v1.5h-1z" fill="#FFF"/></svg>`;
+const FLAG_EN_SVG = `<svg class="flag-svg" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#FFF" stroke-width="3.5"/><path d="M0 0l30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.8"/><path d="M15 0v20M0 10h30" stroke="#FFF" stroke-width="5.5"/><path d="M15 0v20M0 10h30" stroke="#C8102E" stroke-width="3.2"/></svg>`;
+const ICON_MOON_SVG = `<svg class="icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const ICON_SUN_SVG = `<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+
 function applyLanguage(lang) {
   currentLang = lang;
   localStorage.setItem('rwm_lang', lang);
@@ -263,8 +268,10 @@ function applyLanguage(lang) {
     const key = el.getAttribute('data-i18n');
     if (dict[key]) el.textContent = dict[key];
   });
+  const langFlag = document.getElementById('langFlag');
+  if (langFlag) langFlag.innerHTML = lang === 'km' ? FLAG_KH_SVG : FLAG_EN_SVG;
   const langLabel = document.getElementById('langToggleLabel');
-  if (langLabel) langLabel.textContent = lang === 'km' ? 'ខ្មែរ / EN' : 'EN / ខ្មែរ';
+  if (langLabel) langLabel.textContent = lang === 'km' ? 'ខ្មែរ' : 'EN';
   applyTheme(currentTheme);
   updatePwaUi();
 }
@@ -273,8 +280,14 @@ function applyTheme(theme) {
   currentTheme = theme;
   localStorage.setItem('rwm_theme', theme);
   document.documentElement.setAttribute('data-theme', theme);
-  const themeLabel = document.getElementById('themeToggleLabel');
-  if (themeLabel) themeLabel.textContent = theme === 'dark' ? t('theme_light_btn') : t('theme_dark_btn');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeBtn = document.getElementById('themeToggle');
+  if (themeIcon) themeIcon.innerHTML = theme === 'dark' ? ICON_SUN_SVG : ICON_MOON_SVG;
+  if (themeBtn) {
+    const label = theme === 'dark' ? t('theme_light_btn') : t('theme_dark_btn');
+    themeBtn.setAttribute('title', label);
+    themeBtn.setAttribute('aria-label', label);
+  }
 }
 
 async function handleInstallClick() {
