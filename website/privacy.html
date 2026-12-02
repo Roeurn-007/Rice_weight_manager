@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy - Rice Weight Manager</title>
+  <link rel="icon" type="image/png" href="assets/app_logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app_logo.png" alt="Rice Weight Manager Logo" />
+        <span>Rice Weight Manager</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="./app/">Web App</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="prose-card">
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> December 2, 2026</p>
+
+      <h2>1. Mobile Application Storage (Android &amp; iOS)</h2>
+      <p>
+        The Rice Weight Manager Android and iOS application operates <strong>100% offline</strong>. All harvest names, sack weights, prices, and notes are stored locally on your device using SQLite. We do not collect, transmit, or store your harvest records on external servers.
+      </p>
+
+      <h2>2. Web Application / PWA Storage (IndexedDB)</h2>
+      <p>
+        When using Rice Weight Manager as a Web App or installed PWA in your browser, all harvest records, weight groups, sack entries, and preferences are stored locally in your browser's <strong>IndexedDB</strong> (<code>rice_weight_manager_db</code>). Static application shell files are cached by the browser's Service Worker for offline access. Records stay on that specific browser/device and do not synchronize automatically across devices.
+      </p>
+
+      <h2>3. Local Website Preferences</h2>
+      <p>
+        The landing website stores your preferred language (Khmer or English) and theme (Light or Dark) in your browser's <code>localStorage</code>.
+      </p>
+
+      <h2>4. Contact</h2>
+      <p>
+        If you have questions about this Privacy Policy, please reach out via our <a href="contact.html">Contact page</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>Rice Weight Manager</strong> · Developed by Roeurn Rors</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

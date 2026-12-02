@@ -1,0 +1,37 @@
+{
+  "id": "./app/",
+  "name": "Rice Weight Manager",
+  "short_name": "Rice Manager",
+  "description": "An application for recording and managing rice harvest weights.",
+  "start_url": "./app/",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#1B5E20",
+  "background_color": "#F8F9FA",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

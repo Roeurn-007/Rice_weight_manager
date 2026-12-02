@@ -1,11 +1,13 @@
 {
-    "name": "rice_weight_manager",
-    "short_name": "rice_weight_manager",
+    "id": "./",
+    "name": "Rice Weight Manager",
+    "short_name": "Rice Manager",
     "start_url": ".",
+    "scope": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F8F9FA",
+    "theme_color": "#1B5E20",
+    "description": "An application for recording and managing rice harvest weights.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

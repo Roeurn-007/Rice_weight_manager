@@ -82,12 +82,12 @@ class AppSettingsService extends ChangeNotifier {
 
   Future<bool> shareApp() async {
     if (kIsWeb) {
-      await Clipboard.setData(
-        const ClipboardData(
-          text:
-              'Rice Weight Manager App - 100% Offline Rice Harvest & Sack Weighing. Developed by Roeurn Rors. Visit https://roeurn-rors.vercel.app/',
-        ),
-      );
+      const shareMessage =
+          'Rice Weight Manager App - 100% Offline Rice Harvest & Sack Weighing. Developed by Roeurn Rors. Visit https://roeurn-rors.vercel.app/';
+      final shared = await shareWebText('Rice Weight Manager', shareMessage);
+      if (!shared) {
+        await Clipboard.setData(const ClipboardData(text: shareMessage));
+      }
       return true;
     }
     try {
@@ -100,7 +100,10 @@ class AppSettingsService extends ChangeNotifier {
 
   Future<bool> shareText(String text, {String? subject}) async {
     if (kIsWeb) {
-      await Clipboard.setData(ClipboardData(text: text));
+      final shared = await shareWebText(subject ?? 'Rice Harvest Receipt', text);
+      if (!shared) {
+        await Clipboard.setData(ClipboardData(text: text));
+      }
       return true;
     }
     try {

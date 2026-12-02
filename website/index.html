@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rice Weight Manager - Web App (PWA) &amp; Android APK Download</title>
+  <meta name="description" content="An application for recording and managing rice harvest weights. Install Rice Weight Manager as a PWA or download the Android APK (v1.1.0)." />
+  <meta name="theme-color" content="#1B5E20" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Rice Manager" />
+  <link rel="icon" type="image/png" href="assets/app_logo.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="swUpdateBar" class="sw-update-bar" role="status" aria-live="polite">
+    <span data-i18n="sw_update_text">មានកំណែទម្រង់ថ្មីសម្រាប់ Web App។</span>
+    <button id="swUpdateBtn" type="button" data-i18n="sw_update_btn">ផ្ទុកឡើងវិញ</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/app_logo.png" alt="Rice Weight Manager Logo" />
+        <span>Rice Weight Manager</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#webapp" data-i18n="nav_webapp">Web App (PWA)</a>
+        <a href="#apk" data-i18n="nav_apk">Android APK</a>
+        <a href="#features" data-i18n="nav_features">មុខងារ</a>
+        <a href="#storage" data-i18n="nav_storage">ការរក្សាទុកទិន្នន័យ</a>
+        <a href="about.html" data-i18n="nav_about">អំពីយើង</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="langToggle" class="btn-pill" type="button">🇰🇭 ខ្មែរ / EN</button>
+        <button id="themeToggle" class="btn-pill" type="button">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-row">
+            <span class="badge" data-i18n="hero_badge">Offline ១០០% · SQLite (Android) &amp; IndexedDB (Web)</span>
+            <span class="badge secondary-badge">Version v1.1.0</span>
+          </div>
+          <h1 data-i18n="hero_title">Rice Weight Manager</h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ និងគណនាតម្លៃលក់ សម្រាប់កសិករ អ្នកម៉ៅការច្រូតកាត់ និងរោងម៉ាស៊ីនកិនស្រូវ។ អ្នកអាចជ្រើសរើសប្រើជា Web App (ដំឡើង PWA លើ Android / iPhone) ឬទាញយកឯកសារ Android APK។
+          </p>
+
+          <!-- Two Clear Choices -->
+          <div class="options-grid">
+            <!-- Option 1: Use Web App (PWA) -->
+            <div class="option-card featured">
+              <div>
+                <span class="option-tag" data-i18n="opt1_tag">ជម្រើសទី ១ · Option 1</span>
+                <h2 data-i18n="opt1_title">ប្រើ Web App (PWA)</h2>
+                <p data-i18n="opt1_desc">
+                  បើកកម្មវិធី Rice Weight Manager ផ្ទាល់លើ Browser ឬដំឡើងជា App លើអេក្រង់ទូរស័ព្ទ Android និង iPhone។
+                </p>
+              </div>
+              <div class="option-actions">
+                <a id="openWebAppBtn" class="btn-primary" href="./app/" data-i18n="open_webapp_btn">
+                  បើក Web App ឥឡូវនេះ
+                </a>
+                <button id="installAppBtn" class="btn-outline" type="button" data-i18n="install_app_btn">
+                  ដំឡើង App (Install PWA)
+                </button>
+                <div id="pwaStatusBox" class="status-box" aria-live="polite"></div>
+                <div id="offlineStatusText" class="meta-line"></div>
+              </div>
+            </div>
+
+            <!-- Option 2: Download Android APK -->
+            <div class="option-card">
+              <div>
+                <span class="option-tag" data-i18n="opt2_tag">ជម្រើសទី ២ · Option 2</span>
+                <h2 data-i18n="opt2_title">ទាញយក Android APK</h2>
+                <p data-i18n="opt2_desc">
+                  សម្រាប់ទូរស័ព្ទ Android៖ ទាញយកឯកសារដំឡើង APK ផ្លូវការ ដើម្បីប្រើជាកម្មវិធី Android ដើមជាមួយ SQLite។
+                </p>
+              </div>
+              <div class="option-actions">
+                <a
+                  id="heroApkBtn"
+                  class="btn-primary"
+                  href="https://github.com/Roeurn-007/Rice_weight_manager/releases/download/v1.1.0/rice-weight-manager.apk"
+                  download="rice-weight-manager.apk"
+                  data-i18n="download_apk_btn"
+                >
+                  ⬇️ Download Android APK
+                </a>
+                <a
+                  class="btn-outline"
+                  href="https://github.com/Roeurn-007/Rice_weight_manager/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="all_releases_btn"
+                >
+                  មើលកំណែទម្រង់ទាំងអស់ (GitHub Releases)
+                </a>
+                <div class="meta-line">
+                  <span>Rice Weight Manager</span>
+                  <span>· v1.1.0</span>
+                  <span>· Android APK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actual Application Screenshots -->
+        <div class="phone-showcase" id="screenshots">
+          <div class="phone-frame">
+            <img
+              id="phoneScreenshot"
+              src="assets/screenshots/01_home_screen.png"
+              alt="Rice Weight Manager Screenshot"
+            />
+          </div>
+          <div class="screen-tabs">
+            <button class="screen-tab active" type="button" data-screen="0" data-i18n="tab_home">អេក្រង់ដើម</button>
+            <button class="screen-tab" type="button" data-screen="1" data-i18n="tab_entry">បញ្ចូលទម្ងន់</button>
+            <button class="screen-tab" type="button" data-screen="2" data-i18n="tab_price">គណនាតម្លៃ</button>
+            <button class="screen-tab" type="button" data-screen="3" data-i18n="tab_receipt">វិក្កយបត្រ</button>
+            <button class="screen-tab" type="button" data-screen="4" data-i18n="tab_settings">ការកំណត់</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="features_title">មុខងារសំខាន់ៗរបស់ Rice Weight Manager</h2>
+          <p data-i18n="features_sub">រចនាឡើងសម្រាប់ភាពរហ័ស ងាយស្រួលប្រើនៅវាលស្រែ និងរក្សាទុកទិន្នន័យលើឧបករណ៍ផ្ទាល់។</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3 data-i18n="f1_title">បញ្ចូលទម្ងន់លឿនឥតទាក់</h3>
+            <p data-i18n="f1_desc">មានប៊ូតុង Quick Chips ទម្ងន់ដែលធ្លាប់ប្រើញឹកញាប់ និងគ្មាន Popup បាំងអេក្រង់។</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📦</div>
+            <h3 data-i18n="f2_title">រៀបចំក្រុម ៥ បាវស្វ័យប្រវត្តិ</h3>
+            <p data-i18n="f2_desc">គណនាសរុបរងតាមក្រុម (Subtotal) និងសរុបរួមជាគីឡូក្រាម (Kg) និងតោន (T)។</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💰</div>
+            <h3 data-i18n="f3_title">គណនាតម្លៃ រៀល ឬ ដុល្លារ</h3>
+            <p data-i18n="f3_desc">កំណត់តម្លៃតាម ១ គីឡូក្រាម ឬ ១ តោន បំប្លែងតម្លៃដោយស្វ័យប្រវត្តិ។</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🧾</div>
+            <h3 data-i18n="f4_title">វិក្កយបត្រស្អាត Share ទៅ Telegram</h3>
+            <p data-i18n="f4_desc">ចម្លង ឬផ្ញើវិក្កយបត្រថ្លឹងស្រូវដែលមានបន្ទាត់ស្អាត មិនធ្លាក់បន្ទាត់។</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🔒</div>
+            <h3 data-i18n="f5_title">ប្រើ Offline បាន</h3>
+            <p data-i18n="f5_desc">Android ប្រើ SQLite ក្នុងម៉ាស៊ីន និង Web App ប្រើ IndexedDB + Service Worker សម្រាប់ប្រើ Offline បន្ទាប់ពី Cache រួច។</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🌙</div>
+            <h3 data-i18n="f6_title">ភាសាខ្មែរ-អង់គ្លេស &amp; Dark Mode</h3>
+            <p data-i18n="f6_desc">ប្តូរភាសា និងពន្លឺ/ងងឹតបានភ្លាមៗ សមស្របទាំងពេលថ្ងៃ និងពេលយប់។</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Option 1 & Option 2 Detailed Installation Sections -->
+    <section id="webapp" class="section">
+      <div class="container two-col">
+        <div class="card">
+          <span class="option-tag" data-i18n="opt1_tag">ជម្រើសទី ១ · Option 1</span>
+          <h3 data-i18n="pwa_section_title">ដំឡើង Web App (PWA) លើ Android &amp; iPhone</h3>
+          <p data-i18n="pwa_section_desc">
+            ការដំឡើង PWA នឹងបន្ថែមកម្មវិធី Rice Weight Manager ពិតប្រាកដ (មិនមែនទំព័រណែនាំនេះទេ) ទៅលើ Home Screen របស់អ្នក ក្នុងទម្រង់ Standalone ដូច App ដើម។
+          </p>
+          <ol>
+            <li data-i18n="pwa_android_step">
+              <strong>Android (Chrome / Edge):</strong> ចុចប៊ូតុង <em>ដំឡើង App (Install PWA)</em> ខាងលើ ឬបើក Web App រួចចុច <em>Add to Home screen / Install app</em>។
+            </li>
+            <li data-i18n="pwa_ios_step">
+              <strong>iPhone / iPad (Safari):</strong> ចុច <em>បើក Web App ឥឡូវនេះ</em> ក្នុង Safari -> ចុចប៊ូតុង <em>Share</em> -> ជ្រើស <em>Add to Home Screen</em>។
+            </li>
+            <li data-i18n="pwa_other_step">
+              <strong>Browser ផ្សេងទៀត:</strong> អ្នកនៅតែអាចចុច <em>បើក Web App ឥឡូវនេះ</em> ដើម្បីប្រើកម្មវិធីផ្ទាល់ក្នុង Browser បាន។
+            </li>
+          </ol>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="btn-primary" style="width: auto;" href="./app/" data-i18n="open_webapp_btn">បើក Web App ឥឡូវនេះ</a>
+            <button id="installAppBtnSecondary" class="btn-outline" style="width: auto;" type="button" data-i18n="install_app_btn">ដំឡើង App (Install PWA)</button>
+          </div>
+        </div>
+
+        <div class="card" id="apk">
+          <span class="option-tag" data-i18n="opt2_tag">ជម្រើសទី ២ · Option 2</span>
+          <div class="apk-detail-box">
+            <div style="flex: 1; min-width: 220px;">
+              <h3 data-i18n="apk_section_title">ទាញយក Android APK (v1.1.0)</h3>
+              <p data-i18n="apk_section_desc">
+                កម្មវិធី Android APK ផ្លូវការសម្រាប់ Rice Weight Manager កំណែ v1.1.0 ដំណើរការ Offline ១០០% ជាមួយ SQLite។
+              </p>
+              <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+                <a
+                  class="btn-primary"
+                  href="https://github.com/Roeurn-007/Rice_weight_manager/releases/download/v1.1.0/rice-weight-manager.apk"
+                  download="rice-weight-manager.apk"
+                  data-i18n="download_apk_btn"
+                >
+                  ⬇️ Download Android APK
+                </a>
+                <a
+                  class="btn-outline"
+                  href="https://github.com/Roeurn-007/Rice_weight_manager/releases"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="all_releases_btn"
+                >
+                  មើលកំណែទម្រង់ទាំងអស់ (GitHub Releases)
+                </a>
+              </div>
+            </div>
+            <div class="qr-card">
+              <img id="qrImage" alt="QR Code for Android APK download" />
+              <span data-i18n="qr_label">ស្កេនដើម្បីទាញយក APK</span>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <div>
+              <span class="step-num">1</span>
+              <p data-i18n="apk_step1">ទាញយកឯកសារ APK (Download the APK)។</p>
+            </div>
+            <div>
+              <span class="step-num">2</span>
+              <p data-i18n="apk_step2">បើកឯកសារដែលបានទាញយក (Open the downloaded file)។</p>
+            </div>
+            <div>
+              <span class="step-num">3</span>
+              <p data-i18n="apk_step3">ធ្វើតាមការណែនាំដំឡើងរបស់ Android (Allow unknown apps if prompted)។</p>
+            </div>
+            <div>
+              <span class="step-num">4</span>
+              <p data-i18n="apk_step4">បើកកម្មវិធី Rice Weight Manager ដើម្បីចាប់ផ្តើមប្រើ។</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Storage & Offline Explanation -->
+    <section id="storage" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="storage_title">ភាពខុសគ្នានៃការរក្សាទុកទិន្នន័យ (Android vs Web PWA)</h2>
+          <p data-i18n="storage_sub">ទិន្នន័យការច្រូតកាត់ទាំងអស់រក្សាទុកនៅលើឧបករណ៍នីមួយៗផ្ទាល់។</p>
+        </div>
+        <div class="two-col">
+          <article class="card">
+            <h3 data-i18n="storage_android_title">Android APK (SQLite Database)</h3>
+            <p data-i18n="storage_android_desc">
+              ប្រើ SQLite (sqflite) ផ្ទាល់ក្នុងទូរស័ព្ទ Android។ ទិន្នន័យនៅគង់វង្សរហូត ទោះបីបិទបើកទូរស័ព្ទ ឬគ្មានអ៊ីនធឺណិតជារៀងរហូត។
+            </p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="storage_web_title">Web App / PWA (IndexedDB + Service Worker)</h3>
+            <p data-i18n="storage_web_desc">
+              ប្រើ IndexedDB ក្នុង Browser ដើម្បីរក្សាទុកការច្រូតកាត់ និងទម្ងន់បាវ ទោះ Refresh Browser ក៏មិនបាត់បង់ដែរ។ សូមចងចាំថា ទិន្នន័យនៅលើ Android APK និង Web Browser ឬទូរស័ព្ទផ្សេងគ្នា មិន Sync ដោយស្វ័យប្រវត្តិទេ ហើយការលុប Browser site data នឹងលុបទិន្នន័យ Web ផងដែរ។
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Rice Weight Manager</strong> ·
+        <a href="https://github.com/Roeurn-007/Rice_weight_manager" target="_blank" rel="noopener noreferrer">GitHub Repository</a> ·
+        <a href="https://roeurn-rors.vercel.app/" target="_blank" rel="noopener noreferrer">Roeurn Rors</a>
+      </div>
+      <div class="footer-links">
+        <a href="./app/" data-i18n="open_webapp_btn">បើក Web App</a>
+        <a href="about.html" data-i18n="footer_about">អំពីយើង</a>
+        <a href="privacy.html" data-i18n="footer_privacy">គោលការណ៍ឯកជនភាព</a>
+        <a href="terms.html" data-i18n="footer_terms">លក្ខខណ្ឌប្រើប្រាស់</a>
+        <a href="contact.html" data-i18n="footer_contact">ទំនាក់ទំនង</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
