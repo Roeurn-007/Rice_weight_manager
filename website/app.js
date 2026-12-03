@@ -8,10 +8,16 @@ const TRANSLATIONS = {
     nav_webapp: 'កម្មវិធី Web',
     nav_apk: 'ទាញយក APK',
     nav_features: 'មុខងារ',
-    nav_mission: 'បេសកកម្ម',
-    nav_storage: 'ការរក្សាទុក',
+    nav_mission: 'អំពីយើង & បេសកកម្ម',
+    nav_storage: 'ឯកជនភាព',
     nav_contact: 'ទំនាក់ទំនង',
-    nav_about: 'អំពីយើង',
+    policy_summary: 'គោលការណ៍ឯកជនភាព និង លក្ខខណ្ឌប្រើប្រាស់',
+    policy_p1:
+      'ឯកជនភាពទិន្នន័យ៖ កម្មវិធី Android, iOS និង Web App រក្សាទុកកំណត់ត្រាការច្រូតកាត់នៅលើឧបករណ៍ផ្ទាល់ ដោយមិនផ្ញើទិន្នន័យទៅ Server ខាងក្រៅឡើយ។',
+    policy_p2:
+      'លក្ខខណ្ឌប្រើប្រាស់៖ កម្មវិធីនេះផ្តល់ជូនដោយឥតគិតថ្លៃ។ អ្នកប្រើប្រាស់ទទួលខុសត្រូវផ្ទៀងផ្ទាត់ទម្ងន់ជញ្ជីង និងតម្លៃឯកតាក្នុងការទិញ-លក់ជាក់ស្តែង។',
+    form_name_ph: 'ឧ. សុខា',
+    form_msg_ph: 'សរសេរមតិរបស់អ្នកនៅទីនេះ...',
     mv_title: 'បេសកកម្ម និង ចក្ខុវិស័យ',
     mv_sub: 'គោលដៅរបស់យើងសម្រាប់កសិករ និងសហគមន៍កសិកម្ម។',
     mission_title: 'បេសកកម្ម (Mission)',
@@ -109,10 +115,16 @@ const TRANSLATIONS = {
     nav_webapp: 'Web App',
     nav_apk: 'Android APK',
     nav_features: 'Features',
-    nav_mission: 'Mission',
-    nav_storage: 'Storage',
+    nav_mission: 'About & Mission',
+    nav_storage: 'Privacy',
     nav_contact: 'Contact',
-    nav_about: 'About',
+    policy_summary: 'Privacy Policy & Terms of Use',
+    policy_p1:
+      'Data Privacy: The Android, iOS, and Web App store all harvest records locally on your device. No harvest data is sent to external servers.',
+    policy_p2:
+      'Terms of Use: Provided free of charge as-is. Users are responsible for verifying scale weights and unit prices in commercial transactions.',
+    form_name_ph: 'e.g. Sokha',
+    form_msg_ph: 'Write your feedback or message here...',
     mv_title: 'Mission & Vision',
     mv_sub: 'Our commitment to farmers and rice mill communities.',
     mission_title: 'Mission',
@@ -311,6 +323,10 @@ function applyLanguage(lang) {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (dict[key]) el.setAttribute('placeholder', dict[key]);
   });
   const langFlag = document.getElementById('langFlag');
   if (langFlag) langFlag.innerHTML = lang === 'km' ? FLAG_KH_SVG : FLAG_EN_SVG;

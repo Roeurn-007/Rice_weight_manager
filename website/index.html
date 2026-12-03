@@ -34,10 +34,9 @@
         <a href="#webapp" data-i18n="nav_webapp">កម្មវិធី Web</a>
         <a href="#apk" data-i18n="nav_apk">ទាញយក APK</a>
         <a href="#features" data-i18n="nav_features">មុខងារ</a>
-        <a href="#mission" data-i18n="nav_mission">បេសកកម្ម</a>
-        <a href="#storage" data-i18n="nav_storage">ការរក្សាទុក</a>
+        <a href="#mission" data-i18n="nav_mission">អំពីយើង &amp; បេសកកម្ម</a>
+        <a href="#storage" data-i18n="nav_storage">ឯកជនភាព</a>
         <a href="#contact" data-i18n="nav_contact">ទំនាក់ទំនង</a>
-        <a href="about.html" data-i18n="nav_about">អំពីយើង</a>
       </nav>
       <div class="nav-actions">
         <button id="themeToggle" class="btn-icon-only" type="button" aria-label="Toggle theme" title="Toggle theme">
@@ -373,6 +372,13 @@
             <p data-i18n="storage_web_desc">រក្សាទុកក្នុង IndexedDB មិនបាត់ពេល Refresh និងប្រើ Offline បានក្រោយ Cache រួច។</p>
           </article>
         </div>
+        <details class="policy-details">
+          <summary data-i18n="policy_summary">គោលការណ៍ឯកជនភាព និង លក្ខខណ្ឌប្រើប្រាស់ (Privacy &amp; Terms)</summary>
+          <div class="policy-body">
+            <p data-i18n="policy_p1"><strong>ឯកជនភាពទិន្នន័យ:</strong> កម្មវិធី Android, iOS និង Web App រក្សាទុកកំណត់ត្រាការច្រូតកាត់នៅលើឧបករណ៍ផ្ទាល់ ដោយមិនផ្ញើទិន្នន័យទៅ Server ខាងក្រៅឡើយ។</p>
+            <p data-i18n="policy_p2"><strong>លក្ខខណ្ឌប្រើប្រាស់:</strong> កម្មវិធីនេះផ្តល់ជូនដោយឥតគិតថ្លៃ។ អ្នកប្រើប្រាស់ទទួលខុសត្រូវផ្ទៀងផ្ទាត់ទម្ងន់ជញ្ជីង និងតម្លៃឯកតាក្នុងការទិញ-លក់ជាក់ស្តែង។</p>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -388,7 +394,7 @@
             <form id="contactForm" class="contact-form" action="https://formspree.io/f/mrpzqqqd" method="POST">
               <div class="form-group">
                 <label for="contactName" data-i18n="form_name">ឈ្មោះរបស់អ្នក</label>
-                <input id="contactName" name="name" type="text" required placeholder="ឧ. សុខា" />
+                <input id="contactName" name="name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="ឧ. សុខា" />
               </div>
               <div class="form-group">
                 <label for="contactEmail" data-i18n="form_email">អ៊ីមែល (Email)</label>
@@ -396,7 +402,7 @@
               </div>
               <div class="form-group">
                 <label for="contactMessage" data-i18n="form_message">សារ ឬ មតិកែលម្អ</label>
-                <textarea id="contactMessage" name="message" rows="4" required placeholder="សរសេរមតិរបស់អ្នកនៅទីនេះ..."></textarea>
+                <textarea id="contactMessage" name="message" rows="4" required data-i18n-placeholder="form_msg_ph" placeholder="សរសេរមតិរបស់អ្នកនៅទីនេះ..."></textarea>
               </div>
               <button id="contactSubmitBtn" class="btn-primary" type="submit">
                 <svg class="icon" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
@@ -444,10 +450,9 @@
       </div>
       <div class="footer-links">
         <a href="./app/" data-i18n="open_webapp_btn">បើក Web App</a>
-        <a href="#mission" data-i18n="nav_mission">បេសកកម្ម</a>
-        <a href="about.html" data-i18n="footer_about">អំពីយើង</a>
-        <a href="privacy.html" data-i18n="footer_privacy">ឯកជនភាព</a>
-        <a href="terms.html" data-i18n="footer_terms">លក្ខខណ្ឌ</a>
+        <a href="#features" data-i18n="nav_features">មុខងារ</a>
+        <a href="#mission" data-i18n="nav_mission">អំពីយើង &amp; បេសកកម្ម</a>
+        <a href="#storage" data-i18n="nav_storage">ឯកជនភាព</a>
         <a href="#contact" data-i18n="nav_contact">ទំនាក់ទំនង</a>
       </div>
     </div>

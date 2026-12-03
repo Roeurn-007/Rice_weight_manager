@@ -105,10 +105,6 @@ Future<void> main(List<String> args) async {
     './styles.css',
     './app.js',
     './manifest.json',
-    './about.html',
-    './privacy.html',
-    './terms.html',
-    './contact.html',
     './app/',
     './app/index.html',
   ];
