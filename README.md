@@ -39,7 +39,7 @@ A modern, fast, and ergonomic mobile application engineered specifically for far
 | វិក្កយបត្រថ្លឹងស្រូវ (Instant Receipt) | ផ្ទាំងការកំណត់ & Link អ្នកបង្កើត (Settings Drawer) |
 | :---: | :---: |
 | <img src="assets/screenshots/04_receipt_preview.png" width="230" alt="Receipt Preview" /> | <img src="assets/screenshots/05_settings_drawer.png" width="230" alt="Settings Drawer" /> |
-| *បង្កាន់ដៃស្អាត មិនធ្លាក់បន្ទាត់ ត្រៀម Share ទៅ Telegram* | *ប្តូរភាសា, Theme និង Link ទៅកាន់គេហទំព័រ Roeurn Rors* |
+| *បង្កាន់ដៃស្អាត ត្រៀម Share ទៅ Telegram* | *ប្តូរភាសា, Theme និង Link ទៅកាន់គេហទំព័រ Roeurn Rors* |
 
 </div>
 
@@ -59,7 +59,7 @@ A modern, fast, and ergonomic mobile application engineered specifically for far
   - គណនាប្រាក់ចំណូលបានទាំងជា **ប្រាក់រៀល (KHR ៛)** ឬ **ប្រាក់ដុល្លារ (USD $)**។
   - កំណត់តម្លៃលក់តាម **១ គីឡូក្រាម** ឬ **១ តោន (1,000 kg)** ជាមួយប្រព័ន្ធបំប្លែងស្វ័យប្រវត្តិ។
 - 🧾 **ចែករំលែកវិក្កយបត្រ/បង្កាន់ដៃថ្លឹងស្រូវ (Instant Receipt Sharing):**
-  - បង្កើតវិក្កយបត្រស្អាត មានរបៀប មានបន្ទាត់ខណ្ឌត្រឹមត្រូវមិនធ្លាក់បន្ទាត់ សម្រាប់ចម្លង (Copy) ឬផ្ញើផ្ទាល់ (Share) ទៅកាន់ **Telegram**, **WhatsApp**, ឬសារ SMS។
+  - បង្កើតវិក្កយបត្រស្អាត មានរបៀប មានបន្ទាត់ខណ្ឌត្រឹមត្រូវ សម្រាប់ចម្លង (Copy) ឬផ្ញើផ្ទាល់ (Share) ទៅកាន់ **Telegram**, **WhatsApp**, ឬសារ SMS។
 - 🌐 **ភាសាខ្មែរ និងអង់គ្លេសពេញលេញ (Khmer & English Bilingual):**
   - ផ្លាស់ប្តូរភាសាបានភ្លាមៗដោយគ្រាន់តែចុចលើទង់ជាតិលើរបារខាងលើ។
 - 🌙 **គាំទ្រ Dark Mode & Light Mode:**
