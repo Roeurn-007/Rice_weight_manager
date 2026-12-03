@@ -19,9 +19,9 @@
 
 ## 📖 អំពីកម្មវិធី (Overview)
 
-**Rice Weight Manager** គឺជាកម្មវិធីទូរស័ព្ទដៃដែលបង្កើតឡើងជាពិសេសសម្រាប់កសិករ អ្នកម៉ៅការច្រូតកាត់ និងម្ចាស់រោងម៉ាស៊ីនកិនស្រូវក្នុងប្រទេសកម្ពុជា ដើម្បីកត់ត្រាទម្ងន់បាវស្រូវ គណនាតម្លៃ និងចែករំលែកវិក្កយបត្របានលឿន រហ័ស និងមានសុវត្ថិភាពខ្ពស់បំផុត ដោយដំណើរការ **Offline ១០០%** មិនបាច់ប្រើអ៊ីនធឺណិត។
+**Rice Weight Manager** គឺជាកម្មវិធីទូរស័ព្ទដៃដែលបង្កើតឡើងជាពិសេសសម្រាប់កសិករ អ្នកច្រូតកាត់ស្រូវ និងអ្នកថ្លឹងស្រូវក្នុងប្រទេសកម្ពុជា ដើម្បីកត់ត្រាទម្ងន់បាវស្រូវ គណនាតម្លៃ និងចែករំលែកវិក្កយបត្របានលឿន រហ័ស និងមានសុវត្ថិភាពខ្ពស់បំផុត ដោយដំណើរការ **Offline ១០០%** មិនបាច់ប្រើអ៊ីនធឺណិត។
 
-A modern, fast, and ergonomic mobile application engineered specifically for farmers, harvest contractors, and rice mill operators to record sack weights, calculate revenue, and share professional receipts instantly.
+A modern, fast, and ergonomic mobile application engineered specifically for farmers, rice harvesters, and rice weighers to record sack weights, calculate revenue, and share professional receipts instantly.
 
 ---
 

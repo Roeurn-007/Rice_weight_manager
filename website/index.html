@@ -2,7 +2,7 @@
 <html lang="km">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ - Web App និងទាញយក Android APK</title>
   <meta name="description" content="កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ និងគណនាតម្លៃលក់។ ប្រើជា Web App ឬទាញយក Android APK (v1.1.0)។" />
   <meta name="theme-color" content="#1B5E20" />
@@ -26,16 +26,17 @@
 
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="#home">
         <img src="assets/app_logo.png" alt="Rice Weight Manager Logo" />
         <span data-i18n="brand_name">គ្រប់គ្រងទម្ងន់ស្រូវ</span>
       </a>
       <nav class="nav-links">
-        <a href="#webapp" data-i18n="nav_webapp">កម្មវិធី Web</a>
-        <a href="#apk" data-i18n="nav_apk">ទាញយក APK</a>
+        <a class="active" href="#home" data-i18n="nav_home" aria-current="page">ទំព័រដើម</a>
         <a href="#features" data-i18n="nav_features">មុខងារ</a>
-        <a href="#mission" data-i18n="nav_mission">អំពីយើង &amp; បេសកកម្ម</a>
+        <a href="#webapp" data-i18n="nav_install">ការដំឡើង</a>
         <a href="#storage" data-i18n="nav_storage">ឯកជនភាព</a>
+        <a href="#mission" data-i18n="nav_mission">បេសកកម្ម</a>
+        <a href="#faq" data-i18n="nav_faq">សំណួរញឹកញាប់</a>
         <a href="#contact" data-i18n="nav_contact">ទំនាក់ទំនង</a>
       </nav>
       <div class="nav-actions">
@@ -52,15 +53,16 @@
           download="rice-weight-manager.apk"
         >
           <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span data-i18n="nav_download_btn">ទាញយក APK</span>
+          <span class="nav-download-label" data-i18n="nav_download_btn">ទាញយក APK</span>
         </a>
       </div>
     </div>
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main>
     <!-- Hero Section -->
-    <section class="hero">
+    <section id="home" class="hero">
       <div class="container hero-grid">
         <div>
           <div class="badge-row">
@@ -72,79 +74,87 @@
           </div>
           <h1 data-i18n="hero_title">កម្មវិធីគ្រប់គ្រងទម្ងន់ស្រូវ</h1>
           <p class="hero-desc" data-i18n="hero_desc">
-            កត់ត្រាទម្ងន់បាវ ៥ បាវ/ក្រុម គណនាតម្លៃរៀល ឬដុល្លារ និងផ្ញើវិក្កយបត្រទៅ Telegram។ ប្រើជា Web App ឬទាញយក Android APK។
+            កត់ត្រាទម្ងន់បាវ គណនាតម្លៃរៀល ឬដុល្លារ និងផ្ញើវិក្កយបត្រទៅ Telegram ដោយមិនបាច់មានអ៊ីនធឺណិត។
           </p>
 
-          <!-- Two Clean Choices -->
+          <ul class="hero-highlights">
+            <li>
+              <span class="hl-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-i18n="hero_hl1">ក្រុម ៥ បាវស្វ័យប្រវត្តិ និងគណនាតម្លៃភ្លាមៗ</span>
+            </li>
+            <li>
+              <span class="hl-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-i18n="hero_hl2">ផ្ញើវិក្កយបត្រស្អាតទៅ Telegram, SMS ឬ WhatsApp</span>
+            </li>
+            <li>
+              <span class="hl-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span data-i18n="hero_hl3">រក្សាទុកទិន្នន័យលើឧបករណ៍ផ្ទាល់ គ្មានផ្ទាំងពាណិជ្ជកម្ម</span>
+            </li>
+          </ul>
+
+          <!-- Two Compact Clean Choices -->
           <div class="options-grid">
             <!-- Option 1: Use Web App -->
             <div class="option-card featured">
-              <div>
-                <div class="option-head">
-                  <div class="option-icon">
-                    <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                  </div>
-                  <div>
-                    <span class="option-tag" data-i18n="opt1_tag">ជម្រើសទី ១</span>
-                    <h2 data-i18n="opt1_title">ប្រើ Web App</h2>
-                  </div>
+              <div class="option-head">
+                <div class="option-icon">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
                 </div>
-                <p data-i18n="opt1_desc">បើកប្រើលើ Browser ឬដំឡើងលើអេក្រង់ Android និង iPhone។</p>
+                <div>
+                  <h2 data-i18n="opt1_title">ប្រើ Web App</h2>
+                  <p class="option-sub" data-i18n="opt1_desc">Browser · Android · iPhone</p>
+                </div>
               </div>
-              <div class="option-actions">
-                <a id="openWebAppBtn" class="btn-primary" href="./app/">
-                  <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                  <span data-i18n="open_webapp_btn">បើក Web App</span>
-                </a>
-                <button id="installAppBtn" class="btn-outline" type="button">
-                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
-                  <span id="installAppBtnText" data-i18n="install_app_btn">ដំឡើង App</span>
-                </button>
-                <div id="pwaStatusBox" class="status-box" aria-live="polite"></div>
-                <div id="offlineStatusText" class="meta-line"></div>
-              </div>
+              <a id="openWebAppBtn" class="btn-primary" href="./app/">
+                <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span data-i18n="open_webapp_btn">បើក Web App</span>
+              </a>
+              <button id="installAppBtn" class="card-sublink" type="button">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
+                <span id="installAppBtnText" data-i18n="install_app_btn">ដំឡើងលើអេក្រង់ដើម</span>
+              </button>
             </div>
 
             <!-- Option 2: Download Android APK -->
             <div class="option-card">
-              <div>
-                <div class="option-head">
-                  <div class="option-icon">
-                    <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  </div>
-                  <div>
-                    <span class="option-tag" data-i18n="opt2_tag">ជម្រើសទី ២</span>
-                    <h2 data-i18n="opt2_title">ទាញយក Android APK</h2>
-                  </div>
-                </div>
-                <p data-i18n="opt2_desc">ដំឡើងជាកម្មវិធី Android ដើមជាមួយ SQLite។</p>
-              </div>
-              <div class="option-actions">
-                <a
-                  id="heroApkBtn"
-                  class="btn-primary"
-                  href="https://github.com/Roeurn-007/Rice_weight_manager/releases/download/v1.1.0/rice-weight-manager.apk"
-                  download="rice-weight-manager.apk"
-                >
+              <div class="option-head">
+                <div class="option-icon">
                   <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span data-i18n="download_apk_btn">ទាញយក Android APK</span>
-                </a>
-                <a
-                  class="btn-outline"
-                  href="https://github.com/Roeurn-007/Rice_weight_manager/releases"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="icon" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                  <span data-i18n="all_releases_btn">កំណែទម្រង់ទាំងអស់</span>
-                </a>
-                <div class="meta-line">
-                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                  <span data-i18n="apk_meta_line">Rice Weight Manager · v1.1.0 · Android APK</span>
+                </div>
+                <div>
+                  <h2 data-i18n="opt2_title">ទាញយក Android APK</h2>
+                  <p class="option-sub" data-i18n="opt2_desc">Android ដើម · SQLite · v1.1.0</p>
                 </div>
               </div>
+              <a
+                id="heroApkBtn"
+                class="btn-primary"
+                href="https://github.com/Roeurn-007/Rice_weight_manager/releases/download/v1.1.0/rice-weight-manager.apk"
+                download="rice-weight-manager.apk"
+              >
+                <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="download_apk_btn">ទាញយក Android APK</span>
+              </a>
+              <a
+                class="card-sublink"
+                href="https://github.com/Roeurn-007/Rice_weight_manager/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                <span data-i18n="all_releases_btn">កំណែទម្រង់ទាំងអស់</span>
+              </a>
             </div>
           </div>
+
+          <div id="pwaStatusBox" class="status-box" aria-live="polite" hidden></div>
+          <div id="offlineStatusText" class="hero-offline-note"></div>
         </div>
 
         <!-- Actual Application Screenshots -->
@@ -223,124 +233,100 @@
 
     <!-- Option 1 & Option 2 Detailed Installation Sections -->
     <section id="webapp" class="section">
-      <div class="container two-col">
-        <div class="card">
-          <div class="option-head">
-            <div class="option-icon">
-              <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            </div>
-            <div>
-              <span class="option-tag" data-i18n="opt1_tag">ជម្រើសទី ១</span>
-              <h3 data-i18n="pwa_section_title">ដំឡើង Web App</h3>
-            </div>
-          </div>
-          <ol>
-            <li data-i18n="pwa_android_step"><strong>Android (Chrome / Edge):</strong> ចុច "ដំឡើង App" ឬបើក Web App រួចចុច Install app។</li>
-            <li data-i18n="pwa_ios_step"><strong>iPhone / iPad (Safari):</strong> ចុច "បើក Web App" -> Share -> "Add to Home Screen"។</li>
-            <li data-i18n="pwa_other_step"><strong>Browser ផ្សេងទៀត:</strong> ចុច "បើក Web App" ដើម្បីប្រើផ្ទាល់ក្នុង Browser។</li>
-          </ol>
-          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
-            <a class="btn-primary" style="width: auto;" href="./app/">
-              <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span data-i18n="open_webapp_btn">បើក Web App</span>
-            </a>
-            <button id="installAppBtnSecondary" class="btn-outline" style="width: auto;" type="button">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
-              <span id="installAppBtnSecondaryText" data-i18n="install_app_btn">ដំឡើង App</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="card" id="apk">
-          <div class="apk-detail-box">
-            <div style="flex: 1; min-width: 210px;">
-              <div class="option-head">
-                <div class="option-icon">
-                  <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                </div>
-                <div>
-                  <span class="option-tag" data-i18n="opt2_tag">ជម្រើសទី ២</span>
-                  <h3 data-i18n="apk_section_title">ដំឡើង Android APK (v1.1.0)</h3>
-                </div>
-              </div>
-              <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
-                <a
-                  class="btn-primary"
-                  href="https://github.com/Roeurn-007/Rice_weight_manager/releases/download/v1.1.0/rice-weight-manager.apk"
-                  download="rice-weight-manager.apk"
-                >
-                  <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  <span data-i18n="download_apk_btn">ទាញយក Android APK</span>
-                </a>
-                <a
-                  class="btn-outline"
-                  href="https://github.com/Roeurn-007/Rice_weight_manager/releases"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <svg class="icon" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-                  <span data-i18n="all_releases_btn">កំណែទម្រង់ទាំងអស់</span>
-                </a>
-              </div>
-            </div>
-            <div class="qr-card">
-              <img id="qrImage" alt="QR Code for Android APK download" />
-              <span data-i18n="qr_label">ស្កេនដើម្បីទាញយក</span>
-            </div>
-          </div>
-
-          <div class="steps-grid">
-            <div class="step-box">
-              <span class="step-num">1</span>
-              <p data-i18n="apk_step1">ចុចទាញយក APK</p>
-            </div>
-            <div class="step-box">
-              <span class="step-num">2</span>
-              <p data-i18n="apk_step2">បើកឯកសារដែលបានទាញយក</p>
-            </div>
-            <div class="step-box">
-              <span class="step-num">3</span>
-              <p data-i18n="apk_step3">អនុញ្ញាតការដំឡើង Android</p>
-            </div>
-            <div class="step-box">
-              <span class="step-num">4</span>
-              <p data-i18n="apk_step4">បើកកម្មវិធីប្រើប្រាស់</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mission & Vision -->
-    <section id="mission" class="section">
       <div class="container">
         <div class="section-header">
-          <h2 data-i18n="mv_title">បេសកកម្ម និង ចក្ខុវិស័យ</h2>
-          <p data-i18n="mv_sub">គោលដៅរបស់យើងសម្រាប់កសិករ និងសហគមន៍កសិកម្ម។</p>
+          <h2 data-i18n="install_section_title">ការដំឡើងកម្មវិធី</h2>
+          <p data-i18n="install_section_sub">ជ្រើសរើសវិធីដំឡើងតាមឧបករណ៍របស់អ្នក៖ Web App ឬ Android APK។</p>
         </div>
         <div class="two-col">
-          <article class="card">
+          <div class="card">
             <div class="option-head">
               <div class="option-icon">
-                <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               </div>
-              <h3 data-i18n="mission_title">បេសកកម្ម (Mission)</h3>
-            </div>
-            <p data-i18n="mission_desc">
-              ផ្តល់ជូនកសិករ អ្នកម៉ៅការច្រូតកាត់ និងរោងម៉ាស៊ីនកិនស្រូវ នូវឧបករណ៍កត់ត្រាទម្ងន់ស្រូវ និងគណនាតម្លៃ ដែលងាយស្រួល លឿន ត្រឹមត្រូវ និងប្រើ Offline ១០០% ដោយឥតគិតថ្លៃ។
-            </p>
-          </article>
-          <article class="card">
-            <div class="option-head">
-              <div class="option-icon">
-                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <div>
+                <h3 data-i18n="pwa_section_title">ដំឡើង Web App</h3>
+                <span class="option-tag" data-i18n="opt1_tag">ជម្រើសទី ១</span>
               </div>
-              <h3 data-i18n="vision_title">ចក្ខុវិស័យ (Vision)</h3>
             </div>
-            <p data-i18n="vision_desc">
-              ជួយលើកកម្ពស់វិស័យកសិកម្មកម្ពុជា ឱ្យប្រើប្រាស់បច្ចេកវិទ្យាឌីជីថលប្រកបដោយទំនុកចិត្ត តម្លាភាព និងកាត់បន្ថយកំហុសក្នុងការគណនាទិន្នផលស្រូវ។
-            </p>
-          </article>
+            <ol>
+              <li data-i18n="pwa_android_step"><strong>Android (Chrome / Edge):</strong> ចុច "ដំឡើងលើអេក្រង់ដើម" ឬបើក Web App រួចចុច Install app។</li>
+              <li data-i18n="pwa_ios_step"><strong>iPhone / iPad (Safari):</strong> ចុច "បើក Web App" -> Share -> "Add to Home Screen"។</li>
+              <li data-i18n="pwa_other_step"><strong>Browser ផ្សេងទៀត:</strong> ចុច "បើក Web App" ដើម្បីប្រើផ្ទាល់ក្នុង Browser។</li>
+            </ol>
+            <div class="webapp-actions-row">
+              <a class="btn-primary btn-auto" href="./app/">
+                <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span data-i18n="open_webapp_btn">បើក Web App</span>
+              </a>
+              <button id="installAppBtnSecondary" class="btn-outline btn-auto" type="button">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v12"/><polyline points="8 11 12 15 16 11"/><rect x="4" y="17" width="16" height="4" rx="1"/></svg>
+                <span id="installAppBtnSecondaryText" data-i18n="install_app_btn">ដំឡើងលើអេក្រង់ដើម</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card" id="apk">
+            <div class="apk-detail-box">
+              <div style="flex: 1; min-width: 210px;">
+                <div class="option-head">
+                  <div class="option-icon">
+                    <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </div>
+                  <div>
+                    <h3 data-i18n="apk_section_title">ដំឡើង Android APK (v1.1.0)</h3>
+                    <span class="option-tag" data-i18n="opt2_tag">ជម្រើសទី ២</span>
+                  </div>
+                </div>
+                <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 8px;">
+                  <a
+                    class="btn-primary"
+                    href="https://github.com/Roeurn-007/Rice_weight_manager/releases/download/v1.1.0/rice-weight-manager.apk"
+                    download="rice-weight-manager.apk"
+                  >
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span data-i18n="download_apk_btn">ទាញយក Android APK</span>
+                  </a>
+                  <a
+                    class="btn-outline"
+                    href="https://github.com/Roeurn-007/Rice_weight_manager/releases"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                    <span data-i18n="all_releases_btn">កំណែទម្រង់ទាំងអស់</span>
+                  </a>
+                </div>
+              </div>
+              <div class="qr-card">
+                <img id="qrImage" alt="QR Code for Android APK download" />
+                <span data-i18n="qr_label">ស្កេនដើម្បីទាញយក</span>
+              </div>
+            </div>
+
+            <div class="steps-grid">
+              <div class="step-box">
+                <span class="step-num">1</span>
+                <p data-i18n="apk_step1">ចុចទាញយក APK</p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">2</span>
+                <p data-i18n="apk_step2">បើកឯកសារដែលបានទាញយក</p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">3</span>
+                <p data-i18n="apk_step3">អនុញ្ញាតការដំឡើង Android</p>
+              </div>
+              <div class="step-box">
+                <span class="step-num">4</span>
+                <p data-i18n="apk_step4">បើកកម្មវិធីប្រើប្រាស់</p>
+              </div>
+            </div>
+            <div class="apk-safety-note">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span data-i18n="apk_safety_note">សុវត្ថិភាព ១០០% · គ្មានមេរោគ (Virus) ឬលួចទិន្នន័យ — អ្នកបង្កើតផ្ទាល់ក៏កំពុងប្រើលើទូរស័ព្ទខ្លួនឯងដែរ</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -373,7 +359,10 @@
           </article>
         </div>
         <details class="policy-details">
-          <summary data-i18n="policy_summary">គោលការណ៍ឯកជនភាព និង លក្ខខណ្ឌប្រើប្រាស់ (Privacy &amp; Terms)</summary>
+          <summary>
+            <span data-i18n="policy_summary">គោលការណ៍ឯកជនភាព និង លក្ខខណ្ឌប្រើប្រាស់</span>
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
           <div class="policy-body">
             <p data-i18n="policy_p1"><strong>ឯកជនភាពទិន្នន័យ:</strong> កម្មវិធី Android, iOS និង Web App រក្សាទុកកំណត់ត្រាការច្រូតកាត់នៅលើឧបករណ៍ផ្ទាល់ ដោយមិនផ្ញើទិន្នន័យទៅ Server ខាងក្រៅឡើយ។</p>
             <p data-i18n="policy_p2"><strong>លក្ខខណ្ឌប្រើប្រាស់:</strong> កម្មវិធីនេះផ្តល់ជូនដោយឥតគិតថ្លៃ។ អ្នកប្រើប្រាស់ទទួលខុសត្រូវផ្ទៀងផ្ទាត់ទម្ងន់ជញ្ជីង និងតម្លៃឯកតាក្នុងការទិញ-លក់ជាក់ស្តែង។</p>
@@ -382,7 +371,109 @@
       </div>
     </section>
 
-    <!-- Contact / Feedback Form (Formspree) -->
+    <!-- Mission & Vision -->
+    <section id="mission" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="mv_title">បេសកកម្ម និង ចក្ខុវិស័យ</h2>
+          <p data-i18n="mv_sub">គោលដៅរបស់យើងសម្រាប់កសិករ និងសហគមន៍កសិកម្ម។</p>
+        </div>
+        <div class="two-col">
+          <article class="card">
+            <div class="option-head">
+              <div class="option-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
+              <h3 data-i18n="mission_title">បេសកកម្ម (Mission)</h3>
+            </div>
+            <p data-i18n="mission_desc">
+              ផ្តល់ជូនកសិករ អ្នកច្រូតកាត់ស្រូវ និងអ្នកថ្លឹងស្រូវ នូវឧបករណ៍កត់ត្រាទម្ងន់ និងគណនាតម្លៃស្រូវ ជំនួសការកត់លើក្រដាស និងម៉ាស៊ីនគិតលេខ ដែលងាយស្រួល លឿន ត្រឹមត្រូវ និងប្រើ Offline ១០០% ដោយឥតគិតថ្លៃ។
+            </p>
+          </article>
+          <article class="card">
+            <div class="option-head">
+              <div class="option-icon">
+                <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <h3 data-i18n="vision_title">ចក្ខុវិស័យ (Vision)</h3>
+            </div>
+            <p data-i18n="vision_desc">
+              ជួយលើកកម្ពស់វិស័យកសិកម្មកម្ពុជា ឱ្យប្រើប្រាស់បច្ចេកវិទ្យាឌីជីថលប្រកបដោយទំនុកចិត្ត តម្លាភាព កាន់តែរហ័សទាន់ចិត្ត ចំណេញពេលវេលា និងកាត់បន្ថយកំហុសក្នុងការគណនាទិន្នផលស្រូវ។
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frequently Asked Questions (FAQ) -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="faq_title">សំណួរញឹកញាប់ (FAQ)</h2>
+          <p data-i18n="faq_sub">ចម្លើយចំពោះសំណួរទូទៅអំពីការប្រើប្រាស់ និងការរក្សាទុកទិន្នន័យ។</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span data-i18n="faq1_q">តើខ្ញុំអាចប្រើវាដោយគ្មានអ៊ីនធឺណិតបានទេ?</span>
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p data-i18n="faq1_a">បាទ/ចាស កម្មវិធី Android APK ដំណើរការ Offline ១០០% ជាមួយ SQLite។ ចំពោះ Web App ក៏អាចប្រើ Offline បានដែរ បន្ទាប់ពីបើកម្តងពេលមានអ៊ីនធឺណិតដើម្បី Cache ឯកសារ។</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq2_q">តើវាដំណើរការលើ iPhone ដែរឬទេ?</span>
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p data-i18n="faq2_a">បាទ/ចាស លើ iPhone ឬ iPad សូមបើក Web App ក្នុង Safari រួចចុច Share -> Add to Home Screen ដើម្បីដំឡើងប្រើដូចកម្មវិធីធម្មតា។</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq3_q">តើកម្មវិធីនេះឥតគិតថ្លៃឬ?</span>
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p data-i18n="faq3_a">បាទ/ចាស ឥតគិតថ្លៃ ១០០% និងគ្មានផ្ទាំងពាណិជ្ជកម្មរំខានក្នុងកម្មវិធីឡើយ។</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq4_q">តើខ្ញុំអាចប្រើវានៅលើឧបករណ៍ច្រើនបានទេ?</span>
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p data-i18n="faq4_a">បាន អ្នកអាចដំឡើងនៅលើទូរស័ព្ទ ឬ Browser ច្រើនបាន ប៉ុន្តែទិន្នន័យរក្សាទុកផ្ទាល់លើឧបករណ៍នីមួយៗ មិន Sync ដោយស្វ័យប្រវត្តិឆ្លងឧបករណ៍ទេ។</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq5_q">តើទិន្នន័យរបស់ខ្ញុំត្រូវបានរក្សាទុកនៅឯណា?</span>
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p data-i18n="faq5_a">លើ Android ទិន្នន័យរក្សាទុកក្នុង SQLite លើទូរស័ព្ទផ្ទាល់។ លើ Web App ទិន្នន័យរក្សាទុកក្នុង IndexedDB របស់ Browser។ គ្មានការបញ្ជូនទៅ Server ខាងក្រៅទេ។</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq6_q">តើខ្ញុំអាចផ្ញើវិក្កយបត្រទៅ Telegram បានទេ?</span>
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p data-i18n="faq6_a">បាន នៅក្នុងផ្ទាំងលម្អិតការច្រូតកាត់ អ្នកអាចចុចចម្លង (Copy) ឬ Share វិក្កយបត្រថ្លឹងស្រូវទៅកាន់ Telegram, WhatsApp ឬ SMS បានភ្លាមៗ។</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq7_q">តើកំណត់ត្រារបស់ខ្ញុំនឹងបាត់បង់ទេ ប្រសិនបើខ្ញុំលុបកម្មវិធី (Uninstall)?</span>
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p data-i18n="faq7_a">បាទ/ចាស — ដោយសារទិន្នន័យរក្សាទុកជាឯកជនលើម៉ាស៊ីនផ្ទាល់ ការ Uninstall កម្មវិធី Android ឬការ Clear site data ក្នុង Browser នឹងលុបកំណត់ត្រានោះផងដែរ។</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq8_q">តើកម្មវិធីនេះមានមេរោគ (Virus/Malware) ឬលួចទិន្នន័យទេ?</span>
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p data-i18n="faq8_a">គ្មានមេរោគ គ្មាន Malware និងមិនលួចទិន្នន័យឡើយ។ ខ្ញុំផ្ទាល់ជាអ្នកបង្កើតក៏កំពុងដំឡើងប្រើកម្មវិធីដូចគ្នានេះលើទូរស័ព្ទផ្ទាល់ខ្លួនដែរ (បើមានមេរោគ វានឹងខូចទូរស័ព្ទខ្ញុំមុនគេហើយ)។ ម្យ៉ាងទៀត កូដទាំងមូលជា Open Source លើ GitHub ហើយកម្មវិធីមិនផ្ញើទិន្នន័យទៅ Server ខាងក្រៅទេ។</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & About Developer -->
     <section id="contact" class="section">
       <div class="container">
         <div class="section-header">
@@ -418,20 +509,21 @@
                 <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
               </div>
               <div>
-                <h3 data-i18n="dev_card_title">អ្នកអភិវឌ្ឍន៍កម្មវិធី</h3>
+                <span class="option-tag" data-i18n="dev_tag">អំពីអ្នកបង្កើត</span>
+                <h3 data-i18n="dev_card_title">Roeurn Rors</h3>
               </div>
             </div>
             <p data-i18n="dev_card_desc">
-              បង្កើត និងរចនាដោយ Roeurn Rors។ ទិន្នន័យការច្រូតកាត់របស់អ្នកទាំងអស់រក្សាទុកជាឯកជនលើឧបករណ៍ផ្ទាល់។
+              ខ្ញុំឈ្មោះ Roeurn Rors ជាអ្នកបង្កើតកម្មវិធីនេះឡើង ដើម្បីជួយកសិករ អ្នកច្រូតកាត់ស្រូវ និងអ្នកថ្លឹងស្រូវ ឱ្យងាយស្រួលពេលថ្លឹងស្រូវលក់នារដូវច្រូតកាត់។ ពីមុនត្រូវកត់លើក្រដាសផង ប្រើម៉ាស៊ីនគិតលេខផង និងអង្គុយបូកគីឡូ ៥ បាវម្តងៗ ដែលចំណាយពេលយូរពេលថ្លឹងស្រូវច្រើន។ ឥឡូវនេះគ្រាន់តែបញ្ចូលគីឡូចូល កម្មវិធីនឹងកត់ត្រា និងគណនាទម្ងន់-តម្លៃសរុបឱ្យភ្លាមៗ — ថ្លឹងរួច ចាំរាប់លុយតែម្តង។
             </p>
             <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
               <a class="btn-outline" href="https://roeurn-rors.vercel.app/" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                <span>roeurn-rors.vercel.app</span>
+                <span data-i18n="dev_portfolio">គេហទំព័រផ្ទាល់ខ្លួន: roeurn-rors.vercel.app</span>
               </a>
-              <a class="btn-outline" href="https://github.com/Roeurn-007/Rice_weight_manager" target="_blank" rel="noopener noreferrer">
+              <a class="btn-outline" href="https://github.com/Roeurn-007" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                <span>GitHub: Roeurn-007/Rice_weight_manager</span>
+                <span data-i18n="dev_github_profile">GitHub Profile: @Roeurn-007</span>
               </a>
             </div>
           </div>
@@ -441,19 +533,89 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong data-i18n="brand_name">គ្រប់គ្រងទម្ងន់ស្រូវ</strong> ·
-        <a href="https://github.com/Roeurn-007/Rice_weight_manager" target="_blank" rel="noopener noreferrer" data-i18n="footer_github">GitHub</a> ·
-        <span data-i18n="developed_by">អភិវឌ្ឍដោយ</span>
-        <a href="https://roeurn-rors.vercel.app/" target="_blank" rel="noopener noreferrer">Roeurn Rors</a>
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Column 1: Brand & Quick Launch -->
+        <div class="footer-col">
+          <a href="#home" class="footer-brand">
+            <img src="assets/app_logo.png" alt="Rice Weight Manager Logo" />
+            <strong data-i18n="brand_name">គ្រប់គ្រងទម្ងន់ស្រូវ</strong>
+          </a>
+          <p class="footer-summary" data-i18n="footer_summary">
+            កម្មវិធីកត់ត្រាទម្ងន់ស្រូវ គណនាតម្លៃ និងផ្ញើវិក្កយបត្រ ប្រើ Offline ១០០% ដោយឥតគិតថ្លៃ។
+          </p>
+          <div class="footer-cta-row">
+            <a class="footer-cta-primary" href="./app/">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span data-i18n="open_webapp_btn">បើក Web App</span>
+            </a>
+            <a
+              class="footer-cta-outline"
+              href="https://github.com/Roeurn-007/Rice_weight_manager/releases/download/v1.1.0/rice-weight-manager.apk"
+              download="rice-weight-manager.apk"
+            >
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="nav_download_btn">ទាញយក APK</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Section Navigation -->
+        <div class="footer-col">
+          <h3 class="footer-heading" data-i18n="footer_nav_title">ម៉ឺនុយរហ័ស</h3>
+          <nav class="footer-nav-grid" aria-label="Footer navigation">
+            <a href="#home" data-i18n="nav_home">ទំព័រដើម</a>
+            <a href="#features" data-i18n="nav_features">មុខងារ</a>
+            <a href="#webapp" data-i18n="nav_install">ការដំឡើង</a>
+            <a href="#storage" data-i18n="nav_storage">ឯកជនភាព</a>
+            <a href="#mission" data-i18n="nav_mission">បេសកកម្ម</a>
+            <a href="#faq" data-i18n="nav_faq">សំណួរញឹកញាប់</a>
+            <a href="#contact" data-i18n="nav_contact">ទំនាក់ទំនង</a>
+            <a href="https://github.com/Roeurn-007/Rice_weight_manager" target="_blank" rel="noopener noreferrer" data-i18n="footer_github">GitHub</a>
+          </nav>
+        </div>
+
+        <!-- Column 3: Developer Availability & Social Connect -->
+        <div class="footer-col footer-dev-card">
+          <div class="footer-avail-pill">
+            <span class="avail-dot" aria-hidden="true"></span>
+            <span data-i18n="footer_avail_badge">ស្វែងរកការងារ Full-Time &amp; ទទួលធ្វើ Project</span>
+          </div>
+          <h3 class="footer-heading" data-i18n="footer_dev_headline">Roeurn Rors · Full-Stack &amp; App Developer</h3>
+          <p class="footer-summary" data-i18n="footer_dev_desc">
+            បើកទទួលឱកាសការងារពេញម៉ោង (Full-Time) និងទទួលបង្កើតគេហទំព័រ (Website) កម្មវិធីទូរស័ព្ទ (App) ឬ Project ផ្សេងៗ។
+          </p>
+          <div class="footer-social-row">
+            <a class="social-chip" href="https://t.me/Rors_Roeurn" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Telegram</span>
+            </a>
+            <a class="social-chip" href="https://roeurn-rors.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio Website">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-i18n="footer_portfolio_btn">Portfolio</span>
+            </a>
+            <a class="social-chip" href="https://github.com/Roeurn-007" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <span>GitHub</span>
+            </a>
+            <a class="social-chip" href="https://www.linkedin.com/in/roeurn-rors-36204039a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="./app/" data-i18n="open_webapp_btn">បើក Web App</a>
-        <a href="#features" data-i18n="nav_features">មុខងារ</a>
-        <a href="#mission" data-i18n="nav_mission">អំពីយើង &amp; បេសកកម្ម</a>
-        <a href="#storage" data-i18n="nav_storage">ឯកជនភាព</a>
-        <a href="#contact" data-i18n="nav_contact">ទំនាក់ទំនង</a>
+
+      <div class="footer-bottom">
+        <p>
+          © 2026 <strong data-i18n="brand_name">គ្រប់គ្រងទម្ងន់ស្រូវ</strong> ·
+          <span data-i18n="developed_by">អភិវឌ្ឍដោយ</span>
+          <a href="https://roeurn-rors.vercel.app/" target="_blank" rel="noopener noreferrer">Roeurn Rors</a>
+        </p>
+        <a class="back-top-btn" href="#home">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+          <span data-i18n="footer_back_top">ត្រឡប់ទៅលើ</span>
+        </a>
       </div>
     </div>
   </footer>

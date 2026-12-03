@@ -129,6 +129,12 @@ class AppSettingsService extends ChangeNotifier {
     }
   }
 
+  void backToWebsite() {
+    if (kIsWeb) {
+      navigateWebBackToWebsite();
+    }
+  }
+
   // -------------------------------------------------------------
   // Translations dictionary
   // -------------------------------------------------------------
@@ -163,6 +169,8 @@ class AppSettingsService extends ChangeNotifier {
       'app_version': 'កំណែទម្រង់កម្មវិធី',
       'version_code': 'Version 1.1.0 (30/11/2026)',
       'built_by': 'បង្កើត និងរចនាដោយ Roeurn Rors',
+      'back_to_website': 'ត្រឡប់ទៅវេបសាយ',
+      'website_short': 'វេបសាយ',
       'share_dialog_title': 'ចែករំលែកកម្មវិធីទៅទូរស័ព្ទផ្សេង',
       'share_dialog_q': 'តើទូរស័ព្ទផ្សេងទៀតអាចប្រើបាន និងរក្សាទុកទិន្នន័យដោយរបៀបណា?',
       'share_dialog_ans': 'បាទ/ចាស! កម្មវិធីនេះដំណើរការ Offline 100% លើទាំង Android និង iOS (iPhone/iPad) ដោយមិនចាំបាច់មានអ៊ីនធឺណិតឡើយ។\n\nពេលដែលអ្នកចែករំលែកកម្មវិធីនេះ:\n• ទូរស័ព្ទដែលបានដំឡើង នឹងទទួលបានប្រព័ន្ធ SQLite Database ផ្ទាល់ខ្លួនរបស់ពួកគេ។\n• ទិន្នន័យស្រូវ និងទម្ងន់បាវរបស់អ្នក នៅតែមានសុវត្ថិភាព និងឯកជន 100% លើទូរស័ព្ទរបស់អ្នក។',
@@ -314,6 +322,8 @@ class AppSettingsService extends ChangeNotifier {
       'app_version': 'App Version',
       'version_code': 'Version 1.1.0 (30/11/2026)',
       'built_by': 'Developed & Built by Roeurn Rors',
+      'back_to_website': 'Back to Website',
+      'website_short': 'Website',
       'share_dialog_title': 'Share Rice Weight Manager',
       'share_dialog_q': 'How does it work on another phone?',
       'share_dialog_ans': 'YES, absolutely! This app runs 100% offline on both Android and iOS (iPhone/iPad) with zero internet required.\n\nWhen you share this app:\n• The recipient phone installs its own independent SQLite database.\n• Your recorded harvests remain 100% private on your own phone.\n• They can start recording sacks offline immediately.',

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import '../services/app_settings_service.dart';
 
@@ -381,6 +382,26 @@ class SettingsDrawer extends StatelessWidget {
                         ),
                       ),
                     ),
+
+                    if (kIsWeb) ...[
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: settings.backToWebsite,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: isDark ? const Color(0xFF81C784) : const Color(0xFF1B5E20),
+                          side: BorderSide(
+                            color: isDark ? Colors.green.shade800 : Colors.green.shade300,
+                          ),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                        label: Text(
+                          settings.tr('back_to_website'),
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),

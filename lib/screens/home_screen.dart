@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import '../models/harvest.dart';
 import '../services/app_settings_service.dart';
@@ -268,6 +269,46 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             actions: [
+              if (kIsWeb)
+                Padding(
+                  padding: const EdgeInsets.only(right: 4),
+                  child: Tooltip(
+                    message: settings.tr('back_to_website'),
+                    child: InkWell(
+                      onTap: settings.backToWebsite,
+                      borderRadius: BorderRadius.circular(20),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: isDark ? Colors.grey.shade800 : Colors.green.shade50,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: isDark ? Colors.green.shade700 : Colors.green.shade300,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.arrow_back_rounded,
+                              size: 16,
+                              color: isDark ? const Color(0xFF81C784) : const Color(0xFF1B5E20),
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              settings.tr('website_short'),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: isDark ? const Color(0xFF81C784) : const Color(0xFF1B5E20),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               // Language Flag Switcher (nearly the dark/light mode icon)
               IconButton(
                 tooltip: settings.isKhmer ? 'Switch to English' : 'ប្តូរទៅភាសាខ្មែរ',
